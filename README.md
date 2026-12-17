@@ -205,7 +205,7 @@ Options: `align`, `base`, `weight`, `sans: true` for Archivo (default is Plex Mo
 | 01 | `carousel.js` | Kodak Carousel projector, 1961 | Optical axis section | Phased state machine (lift, turn, drop) |
 | 02 | `trinitron.js` | Sony Trinitron, 1968 | Plan section, front, grille detail | Phosphor grid painted per cell with decay |
 | 03 | `sl1200.js` | Technics SL-1200, 1972 | Plan with wedge cut, front section, groove inset | Tonearm angle solved from stylus radius |
-| 04 | `dynatac.js` | Motorola DynaTAC prototype, 1973 | Front, side section, cell site | Battery that drains and charges at 60× real time |
+| 04 | `dynatac.js` | Motorola DynaTAC prototype, 1973 | Front, side section, cell site | Battery pack that slides off the back; drains and charges at 60× real time |
 | 05 | `vhs.js` | JVC HR-3300 VHS deck, 1976 | Plan, lid off, two insets | Tape path that morphs from parked to threaded |
 | 06 | `walkman.js` | Sony Walkman TPS-L2, 1979 | Front section | Reel radii that conserve tape length |
 | 07 | `macintosh.js` | Apple Macintosh 128K, 1984 | Front, side section, mouse | Live 512 × 342 screen, disk eject |
