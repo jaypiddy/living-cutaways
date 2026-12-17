@@ -2,7 +2,7 @@
 (function () {
 var L = LC, TAU = L.TAU, X = 100, NUM = '2125550173', KEYS = '123456789*0#';
 var TALK = 20 * 60, CHARGE = 10 * 3600, FAST = 60;     /* shown 60 times faster than real time */
-function keyPos(n) { return [8 + (n % 3) * 16, 74 + Math.floor(n / 3) * 17]; }
+function keyPos(n) { return [4.75 + (n % 3) * 13.5, 74 + Math.floor(n / 3) * 17]; }   /* 11 mm keys, all inside the 48 mm case */
 function call(s) {
   if (s.mode === 'idle' && s.batt > 0.02) { s.mode = 'dial'; s.dt = 0; s.typed = ''; s.charging = false; }
   else if (s.mode !== 'idle') { s.mode = 'idle'; }
@@ -35,11 +35,11 @@ L.scene({
     for (i = 0; i < 5; i++) d.rr(12, 16 + i * 4.2, 24, 1.8, 0.9, { fill: 'ink', line: 0 });
     for (i = 0; i < 12; i++) {
       var p = keyPos(i), hit = s.key === i;
-      d.rr(p[0], p[1], 14, 13, 2, { tone: 0.55, fill: hit ? 'red' : null, line: 0.6 });
-      d.text(KEYS[i], p[0] + 7, p[1] + 6.8, 5.5, { align: 'center', fill: hit ? 'paper' : 'ink', sans: true });
+      d.rr(p[0], p[1], 11, 13, 2, { tone: 0.2, fill: hit ? 'red' : null, line: 0.6 });
+      d.text(KEYS[i], p[0] + 5.5, p[1] + 6.8, 5.5, { align: 'center', fill: hit ? 'paper' : 'ink', sans: true });
     }
-    d.rr(8, 144, 22, 11, 2, { tone: live ? 0.9 : 0.55, line: 0.6 }); d.text('SND', 19, 149.8, 4, { align: 'center', fill: live ? 'paper' : 'ink' });
-    d.rr(32, 144, 14, 11, 2, { tone: 0.55, line: 0.6 }); d.text('END', 39, 149.8, 4, { align: 'center' });
+    d.rr(4.75, 144, 22, 11, 2, { tone: live ? 0.9 : 0.55, line: 0.6 }); d.text('SND', 15.75, 149.8, 4, { align: 'center', fill: live ? 'paper' : 'ink' });
+    d.rr(29.25, 144, 13.5, 11, 2, { tone: 0.55, line: 0.6 }); d.text('END', 36, 149.8, 4, { align: 'center' });
     for (i = 0; i < 3; i++) d.circ(18 + i * 6, 214, 1.4, { fill: 'ink', line: 0 });
     d.text('FRONT', 0, -62, 7);
     if (s.typed) d.text(s.typed.replace(/^(\d{3})(\d{0,3})(\d*)$/, function (m, a, b, c) { return a + (b ? ' ' + b : '') + (c ? ' ' + c : ''); }), 0, -54, 5, { bg: true });
