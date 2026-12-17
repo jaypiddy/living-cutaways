@@ -1,6 +1,6 @@
 # Living Cutaways
 
-Nine famous consumer machines from 1961 to 2013, drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, take a tour, and press the controls to run each machine.
+Ten famous consumer machines from 1961 to 2013, drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, take a tour, and press the controls to run each machine.
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies. Fonts load from Google Fonts.
 
@@ -48,8 +48,10 @@ The dot screen is locked to the drawing. `LC.dotStyle()` scales the dots with zo
 
 1. Create `scenes/<id>.js` from the template below.
 2. Add `<script src="scenes/<id>.js"></script>` to `index.html` in year order. Script order sets the number on each card (01, 02, …). No numbers are stored in scene files.
-3. Update the count words in `index.html` (masthead sentence and meta description).
-4. Open `index.html#<id>` and check: fit view, each label, each tour stop, each control, 4× speed.
+3. Update the count in `index.html`: the masthead sentence, `lc-count`, and the `description` and `og:description` tags.
+4. Regenerate `thumb.jpg` (1200 × 630), because the share image states the count too.
+5. Add a row to the scenes table below.
+6. Open `index.html#<id>` and check: fit view, each label, each tour stop, each control, 4× speed.
 
 ### Template
 
@@ -196,19 +198,20 @@ Options: `align`, `base`, `weight`, `sans: true` for Archivo (default is Plex Mo
 - Live screens draw into an offscreen canvas in `update` or `draw` and go on with `d.img()`.
 - Keep motion below about 15 degrees per frame at 30 fps for anything that spins, or it strobes on video and looks wrong at 4×.
 
-## The nine scenes
+## The scenes
 
 | # | File | Machine | Views | Notable technique |
 |---|---|---|---|---|
 | 01 | `carousel.js` | Kodak Carousel projector, 1961 | Optical axis section | Phased state machine (lift, turn, drop) |
 | 02 | `trinitron.js` | Sony Trinitron, 1968 | Plan section, front, grille detail | Phosphor grid painted per cell with decay |
 | 03 | `sl1200.js` | Technics SL-1200, 1972 | Plan with wedge cut, front section, groove inset | Tonearm angle solved from stylus radius |
-| 04 | `vhs.js` | JVC HR-3300 VHS deck, 1976 | Plan, lid off, two insets | Tape path that morphs from parked to threaded |
-| 05 | `walkman.js` | Sony Walkman TPS-L2, 1979 | Front section | Reel radii that conserve tape length |
-| 06 | `macintosh.js` | Apple Macintosh 128K, 1984 | Front, side section, mouse | Live 512 × 342 screen, disk eject |
-| 07 | `gameboy.js` | Nintendo Game Boy, 1989 | Front, side section | Playable game on a 160 × 144 four-grey screen |
-| 08 | `nokia3310.js` | Nokia 3310, 2000 | Front, exploded side | Layers that pull apart, 84 × 48 screen |
-| 09 | `phantom.js` | DJI Phantom, 2013 | Plan, side | Per-motor thrust driving tilt and turn |
+| 04 | `dynatac.js` | Motorola DynaTAC prototype, 1973 | Front, side section, cell site | Battery that drains and charges at 60× real time |
+| 05 | `vhs.js` | JVC HR-3300 VHS deck, 1976 | Plan, lid off, two insets | Tape path that morphs from parked to threaded |
+| 06 | `walkman.js` | Sony Walkman TPS-L2, 1979 | Front section | Reel radii that conserve tape length |
+| 07 | `macintosh.js` | Apple Macintosh 128K, 1984 | Front, side section, mouse | Live 512 × 342 screen, disk eject |
+| 08 | `gameboy.js` | Nintendo Game Boy, 1989 | Front, side section | Playable game on a 160 × 144 four-grey screen |
+| 09 | `nokia3310.js` | Nokia 3310, 2000 | Front, exploded side | Layers that pull apart, 84 × 48 screen |
+| 10 | `phantom.js` | DJI Phantom, 2013 | Plan, side | Per-motor thrust driving tilt and turn |
 
 ## Not in this repo
 
