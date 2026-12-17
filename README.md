@@ -1,6 +1,6 @@
 # Brutalist Cutaways
 
-Twelve famous consumer machines from 1961 to 2013, drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, take a tour, and press the controls to run each machine.
+Fourteen famous consumer machines from 1961 to 2013, drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, take a tour, and press the controls to run each machine.
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies. Fonts load from Google Fonts.
 
@@ -212,8 +212,10 @@ Options: `align`, `base`, `weight`, `sans: true` for Archivo (default is Plex Mo
 | 08 | `cdp101.js` | Sony CDP-101 CD player, 1982 | Plan, side section, disc surface | Disc speed tied to pickup radius; tray that carries the disc |
 | 09 | `macintosh.js` | Apple Macintosh 128K, 1984 | Front, side section, mouse | Live 512 × 342 screen, disk eject |
 | 10 | `gameboy.js` | Nintendo Game Boy, 1989 | Front, side section | Playable game on a 160 × 144 four-grey screen |
-| 11 | `nokia3310.js` | Nokia 3310, 2000 | Front, exploded side | Layers that pull apart, 84 × 48 screen |
-| 12 | `phantom.js` | DJI Phantom, 2013 | Plan, side | Per-motor thrust driving tilt and turn |
+| 11 | `f91w.js` | Casio F-91W, 1989 | Front, pulled-apart section, back | Working watch with three modes; fifteen-stage divider from 32,768 Hz to 1 Hz |
+| 12 | `nokia3310.js` | Nokia 3310, 2000 | Front, exploded side | Layers that pull apart, 84 × 48 screen |
+| 13 | `fitbit.js` | Fitbit tracker, 2009 | Front, board, slice, base station | Step detection from a simulated accelerometer trace |
+| 14 | `phantom.js` | DJI Phantom, 2013 | Plan, side | Per-motor thrust driving tilt and turn |
 
 ## Not in this repo
 
