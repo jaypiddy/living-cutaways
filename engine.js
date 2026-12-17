@@ -1,4 +1,4 @@
-/* Living Cutaways, Swiss halftone engine. World units are millimetres, y down.
+/* Brutalist Cutaways, Swiss halftone engine. World units are millimetres, y down.
    Two canvases per view: T (tone, greys, turned into a halftone screen by CSS) and K (crisp ink and red). */
 (function () {
 'use strict';

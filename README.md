@@ -1,4 +1,4 @@
-# Living Cutaways
+# Brutalist Cutaways
 
 Ten famous consumer machines from 1961 to 2013, drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, take a tour, and press the controls to run each machine.
 
@@ -24,7 +24,7 @@ Deploys to Vercel as a static site with no settings.
 | `paper.jpg` | Seamless paper texture, tiled at 512 px |
 | `thumb.jpg` | 1200 × 630 share image |
 
-The visual rules (colour, type, spacing, voice) live in the Living Cutaways design system. This README covers the drawings.
+The visual rules (colour, type, spacing, voice) live in the Brutalist Cutaways design system. This README covers the drawings.
 
 ## How a picture is made
 
