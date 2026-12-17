@@ -1,6 +1,6 @@
 # Brutalist Cutaways
 
-Ten famous consumer machines from 1961 to 2013, drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, take a tour, and press the controls to run each machine.
+Eleven famous consumer machines from 1961 to 2013, drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, take a tour, and press the controls to run each machine.
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies. Fonts load from Google Fonts.
 
@@ -208,10 +208,11 @@ Options: `align`, `base`, `weight`, `sans: true` for Archivo (default is Plex Mo
 | 04 | `dynatac.js` | Motorola DynaTAC prototype, 1973 | Front, side section, cell site | Battery pack that slides off the back; drains and charges at 60× real time |
 | 05 | `vhs.js` | JVC HR-3300 VHS deck, 1976 | Plan, lid off, two insets | Tape path that morphs from parked to threaded |
 | 06 | `walkman.js` | Sony Walkman TPS-L2, 1979 | Front section | Reel radii that conserve tape length |
-| 07 | `macintosh.js` | Apple Macintosh 128K, 1984 | Front, side section, mouse | Live 512 × 342 screen, disk eject |
-| 08 | `gameboy.js` | Nintendo Game Boy, 1989 | Front, side section | Playable game on a 160 × 144 four-grey screen |
-| 09 | `nokia3310.js` | Nokia 3310, 2000 | Front, exploded side | Layers that pull apart, 84 × 48 screen |
-| 10 | `phantom.js` | DJI Phantom, 2013 | Plan, side | Per-motor thrust driving tilt and turn |
+| 07 | `cdp101.js` | Sony CDP-101 CD player, 1982 | Plan, side section, disc surface | Disc speed tied to pickup radius; tray that carries the disc |
+| 08 | `macintosh.js` | Apple Macintosh 128K, 1984 | Front, side section, mouse | Live 512 × 342 screen, disk eject |
+| 09 | `gameboy.js` | Nintendo Game Boy, 1989 | Front, side section | Playable game on a 160 × 144 four-grey screen |
+| 10 | `nokia3310.js` | Nokia 3310, 2000 | Front, exploded side | Layers that pull apart, 84 × 48 screen |
+| 11 | `phantom.js` | DJI Phantom, 2013 | Plan, side | Per-motor thrust driving tilt and turn |
 
 ## Not in this repo
 
