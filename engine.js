@@ -144,13 +144,27 @@ function buildGallery() {
     var fig = el('div', 'lc-thumb'), ht = el('div', 'lc-ht'), ct = el('canvas'), dots = el('div', 'lc-dots'), ck = el('canvas', 'lc-k');
     ht.appendChild(ct); ht.appendChild(dots); fig.appendChild(ht); fig.appendChild(ck); a.appendChild(fig);
     a.appendChild(el('h2', null, def.title)); a.appendChild(el('p', null, def.blurb));
-    grid.appendChild(a);
+    a.style.setProperty('--i', Math.min(i, 9)); grid.appendChild(a);
     var st = def.init(); st.t = 0; var n = Math.round((def.thumbT == null ? 2 : def.thumbT) / 0.04);
     for (var k = 0; k < n; k++) { def.update(st, 0.04); st.t += 0.04; }
-    thumbs.push({ def: def, st: st, fig: fig, ct: ct, ck: ck });
+    var th = { def: def, st: st, fig: fig, ct: ct, ck: ck }; thumbs.push(th);
+    a.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') playThumb(th); }); a.addEventListener('pointerleave', function () { if (live === th) live = null; });
   });
   $('lc-count').textContent = (LC.order.length < 10 ? '0' : '') + LC.order.length;
   drawThumbs();
+}
+/* the card under the mouse runs; the rest hold their frame */
+var live = null, liveT = 0;
+function reduced() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function playThumb(th) {
+  if (reduced() || live === th) return; var was = live; live = th; liveT = performance.now(); if (was) return;
+  requestAnimationFrame(function tick(now) {
+    var t = live; if (!t || V.def) { live = null; return; }
+    var dt = Math.min(0.05, (now - liveT) / 1000), W = t.fig.clientWidth, H = t.fig.clientHeight; liveT = now;
+    t.def.update(t.st, dt); t.st.t += dt;
+    if (W && H) render(t.def, t.st, t.ct.getContext('2d'), t.ck.getContext('2d'), W, H, fitCam(t.def.bounds, W, H, 10, 8, 8), 1, Math.min(window.devicePixelRatio || 1, 2), null);
+    requestAnimationFrame(tick);
+  });
 }
 function drawThumbs() {
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -171,23 +185,43 @@ function stageSize() {
 function fitNow(b) { var narrow = V.W < 560; return fitCam(b || V.def.bounds, V.W, V.H, narrow ? 16 : 44, narrow ? 16 : 36, narrow ? 64 : 84); }
 function open(id) {
   var def = LC.scenes[id]; if (!def) return close();
+  if (!V.def) V.scrollY = window.scrollY; live = null; V.id = id; V.vel = null;
   V.def = def; V.st = def.init(); V.st.t = 0; V.sel = -1; V.tour = -1; V.tgt = null;
   document.documentElement.classList.add('lc-viewing'); $('lc-gallery').hidden = true; $('lc-viewer').hidden = false;
   buildPanel(); stageSize(); V.cam = fitNow(); V.fitZ = V.cam.z; showTour();
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) setSpeed(0); else setSpeed(V.speed || 1);
+  document.querySelector('.lc-panel').scrollTop = 0; document.title = def.title + ' \u00b7 Brutalist Cutaways'; if (V.started) cK.focus({ preventScroll: true });
   V.last = performance.now(); cancelAnimationFrame(V.raf); V.raf = requestAnimationFrame(frame);
 }
 function close() {
   cancelAnimationFrame(V.raf); V.def = null;
   document.documentElement.classList.remove('lc-viewing'); $('lc-viewer').hidden = true; $('lc-gallery').hidden = false; drawThumbs();
+  document.title = 'Brutalist Cutaways';
+  if (V.id) { window.scrollTo(0, V.scrollY || 0); var card = document.querySelector('.lc-card[href="#' + V.id + '"]'); if (card) card.focus({ preventScroll: true }); V.id = null; }
 }
+/* panning: the middle of the view stays on the drawing. Past the edge it drags heavy, then eases back. */
+function lim() { var b = V.def.bounds, mx = Math.min(b.w / 2, 0.2 * V.W / V.cam.z), my = Math.min(b.h / 2, 0.2 * V.H / V.cam.z); return [b.x + mx, b.x + b.w - mx, b.y + my, b.y + b.h - my]; }
+function outside(c) { var l = lim(); return c.cx < l[0] - 0.01 || c.cx > l[1] + 0.01 || c.cy < l[2] - 0.01 || c.cy > l[3] + 0.01; }
+function inside(c) { var l = lim(); return { cx: clamp(c.cx, l[0], l[1]), cy: clamp(c.cy, l[2], l[3]), z: c.z }; }
+function pan(dx, dy) {
+  var l = lim(), c = V.cam, mx = -dx / c.z, my = -dy / c.z;
+  if ((c.cx + mx < l[0] && mx < 0) || (c.cx + mx > l[1] && mx > 0)) mx *= 0.3;
+  if ((c.cy + my < l[2] && my < 0) || (c.cy + my > l[3] && my > 0)) my *= 0.3;
+  c.cx += mx; c.cy += my;
+}
+function settle() { V.vel = null; if (outside(V.cam)) V.tgt = inside(V.cam); }
 function route() { var id = (location.hash || '').slice(1); if (LC.scenes[id]) open(id); else close(); }
 function frame(now) {
   if (!V.def) return;
   var rdt = Math.min(0.05, (now - V.last) / 1000); V.last = now;
   var dt = rdt * V.speed, steps = V.speed > 1 ? V.speed : 1;
   if (dt > 0) for (var i = 0; i < steps; i++) { V.def.update(V.st, dt / steps); V.st.t += dt / steps; }
+  if (V.vel && !V.tgt) {
+    pan(V.vel.x * rdt * 1000, V.vel.y * rdt * 1000); var f = Math.exp(-rdt * 5); V.vel.x *= f; V.vel.y *= f;
+    if (outside(V.cam) || Math.hypot(V.vel.x, V.vel.y) < 0.02) settle();
+  }
   if (V.tgt) {
+    V.vel = null;
     var k = 1 - Math.exp(-rdt * 7), c = V.cam, g = V.tgt;
     c.cx += (g.cx - c.cx) * k; c.cy += (g.cy - c.cy) * k; c.z *= Math.pow(g.z / c.z, k);
     if (Math.abs(g.cx - c.cx) * c.z < 0.5 && Math.abs(g.cy - c.cy) * c.z < 0.5 && Math.abs(g.z / c.z - 1) < 0.004) { V.cam = { cx: g.cx, cy: g.cy, z: g.z }; V.tgt = null; }
@@ -212,7 +246,7 @@ function select(i, fly) {
 }
 function showTour() {
   var card = $('lc-tour'), t = V.def.tour || [];
-  $('lc-btn-tour').setAttribute('aria-pressed', String(V.tour >= 0)); card.hidden = V.tour < 0; $('lc-foot').hidden = V.tour >= 0;
+  $('lc-btn-tour').setAttribute('aria-pressed', String(V.tour >= 0)); card.classList.toggle('lc-instant', !!V.kb); card.hidden = V.tour < 0; $('lc-foot').hidden = V.tour >= 0;
   if (V.tour < 0) return;
   var s = t[V.tour]; $('lc-tour-n').textContent = 'STOP ' + (V.tour + 1) + ' / ' + t.length; $('lc-tour-title').textContent = s.title; $('lc-tour-text').textContent = s.text;
   $('lc-tour-prev').disabled = V.tour === 0; $('lc-tour-next').textContent = V.tour === t.length - 1 ? 'Finish' : 'Next →';
@@ -273,33 +307,37 @@ function init() {
   $('lc-zoom-in').addEventListener('click', function () { V.tgt = zoomAt(1.6); }); $('lc-zoom-out').addEventListener('click', function () { V.tgt = zoomAt(1 / 1.6); });
   $('lc-zoom-fit').addEventListener('click', function () { V.tgt = fitNow(); });
   /* pointer: drag to pan, pinch to zoom, click a number */
-  var pts = {}, moved = 0, pinch = 0;
+  var pts = {}, moved = 0, pinch = 0, vx = 0, vy = 0, lastT = 0;
   function pos(e) { var r = cK.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-  cK.addEventListener('pointerdown', function (e) { cK.setPointerCapture(e.pointerId); pts[e.pointerId] = pos(e); moved = 0; pinch = 0; V.tgt = null; });
+  cK.addEventListener('pointerdown', function (e) { cK.setPointerCapture(e.pointerId); pts[e.pointerId] = pos(e); moved = 0; pinch = 0; V.tgt = null; V.vel = null; vx = 0; vy = 0; lastT = e.timeStamp; });
   cK.addEventListener('pointermove', function (e) {
     if (!pts[e.pointerId]) return; var p = pos(e), q = pts[e.pointerId], ids = Object.keys(pts);
-    if (ids.length === 1) { V.cam.cx -= (p[0] - q[0]) / V.cam.z; V.cam.cy -= (p[1] - q[1]) / V.cam.z; moved += Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]); }
+    if (ids.length === 1) { var dx = p[0] - q[0], dy = p[1] - q[1], ms = Math.max(1, e.timeStamp - lastT); pan(dx, dy); moved += Math.abs(dx) + Math.abs(dy); vx += (dx / ms - vx) * 0.5; vy += (dy / ms - vy) * 0.5; lastT = e.timeStamp; }
     pts[e.pointerId] = p;
     if (ids.length === 2) { var a = pts[ids[0]], b = pts[ids[1]], dd = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) V.cam = zoomAt(dd / pinch, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); pinch = dd; moved = 99; }
   });
   function up(e) {
     if (!pts[e.pointerId]) return; var p = pts[e.pointerId]; delete pts[e.pointerId]; pinch = 0;
+    if (!Object.keys(pts).length && moved >= 6) { if (moved < 99 && e.type === 'pointerup' && e.timeStamp - lastT < 80 && Math.hypot(vx, vy) > 0.15 && !reduced()) V.vel = { x: vx, y: vy }; else settle(); }
     if (moved < 6 && e.type === 'pointerup') { var hit = -1; for (var i = 0; i < V.hits.length; i++) if (Math.abs(V.hits[i][0] - p[0]) < 18 && Math.abs(V.hits[i][1] - p[1]) < 18) hit = i; select(hit === V.sel ? -1 : hit, false); }
   }
   cK.addEventListener('pointerup', up); cK.addEventListener('pointercancel', up);
-  cK.addEventListener('wheel', function (e) { e.preventDefault(); var p = pos(e); V.tgt = null; V.cam = zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), p[0], p[1]); }, { passive: false });
+  cK.addEventListener('wheel', function (e) { e.preventDefault(); var p = pos(e); V.tgt = null; V.vel = null; V.cam = zoomAt(Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0016)), p[0], p[1]); }, { passive: false });
   cK.addEventListener('dblclick', function (e) { var p = pos(e); V.tgt = zoomAt(1.8, p[0], p[1]); });
   window.addEventListener('keydown', function (e) {
     if (!V.def || e.metaKey || e.ctrlKey || e.altKey) return;
     var s = 60 / V.cam.z, k = e.key, tag = e.target && e.target.tagName;
     if ((tag === 'BUTTON' || tag === 'A') && (k === ' ' || k === 'Enter')) return;
-    if (k === 'ArrowLeft') V.cam.cx -= s; else if (k === 'ArrowRight') V.cam.cx += s; else if (k === 'ArrowUp') V.cam.cy -= s; else if (k === 'ArrowDown') V.cam.cy += s;
-    else if (k === '+' || k === '=') V.tgt = zoomAt(1.5); else if (k === '-') V.tgt = zoomAt(1 / 1.5); else if (k === '0') V.tgt = fitNow();
-    else if (k === ' ') setSpeed(V.speed ? 0 : 1); else if (k === 'l' || k === 'L') $('lc-btn-labels').click(); else if (k === 't' || k === 'T') $('lc-btn-tour').click();
+    V.vel = null;
+    if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'ArrowUp' || k === 'ArrowDown') { V.tgt = null; V.cam.cx += k === 'ArrowLeft' ? -s : k === 'ArrowRight' ? s : 0; V.cam.cy += k === 'ArrowUp' ? -s : k === 'ArrowDown' ? s : 0; V.cam = inside(V.cam); }
+    else if (k === '+' || k === '=') { V.cam = zoomAt(1.5); V.tgt = null; } else if (k === '-') { V.cam = zoomAt(1 / 1.5); V.tgt = null; } else if (k === '0') { V.cam = fitNow(); V.tgt = null; }
+    else if (k === ' ') setSpeed(V.speed ? 0 : 1); else if (k === 'l' || k === 'L') $('lc-btn-labels').click(); else if (k === 't' || k === 'T') { V.kb = true; $('lc-btn-tour').click(); V.kb = false; }
     else if (k === 'Escape') { if (V.tour >= 0) $('lc-tour-close').click(); else select(-1, false); } else return;
     e.preventDefault();
   });
-  route();
+  /* the entrance plays once, and only when the page opens on the index */
+  if (!LC.scenes[(location.hash || '').slice(1)] && !reduced()) { var g = $('lc-grid'); g.classList.add('lc-enter'); setTimeout(function () { g.classList.remove('lc-enter'); }, 1400); }
+  route(); V.started = true;
 }
 LC.init = init; LC.render = render; LC.fitCam = fitCam;
 })();
