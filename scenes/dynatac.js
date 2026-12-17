@@ -73,12 +73,12 @@ L.scene({
     }
     d.rect(X + FX + 11, 43, 46, 2, { fill: 'ink', line: 0 }); d.rect(X + FX + 11, 217, 46, 2, { fill: 'ink', line: 0 });
     /* rail and contacts the battery pack slides onto */
-    d.rect(X + B - 1.5, 30, 1.5, 196, { fill: 'ink', line: 0 }); d.rect(X + B - 6, 206, 5, 4, { tone: 0.8, line: 0.3 }).rect(X + B - 6, 214, 5, 4, { tone: 0.8, line: 0.3 });
+    d.rect(X + B - 1.5, 4, 1.5, 222, { fill: 'ink', line: 0 }); d.rect(X + B - 6, 206, 5, 4, { tone: 0.8, line: 0.3 }).rect(X + B - 6, 214, 5, 4, { tone: 0.8, line: 0.3 });
     /* battery pack: slides down the back and forms the spine of the phone */
     d.push(0, -off);
-    d.shape(function (c) { c.moveTo(X + B, 24); c.lineTo(X + D - 6, 24); c.quadraticCurveTo(X + D, 24, X + D, 30); c.lineTo(X + D, 224); c.quadraticCurveTo(X + D, 230, X + D - 6, 230); c.lineTo(X + B, 230); c.closePath(); }, { tone: 0.15, line: 2.2 });
-    for (i = 0; i < 5; i++) d.cylV(X + B + 4, 30 + i * 39.6, 15, 36, { line: 0.4, r: 2 });
-    d.rect(X + B + 1, 228 - 202 * s.batt, 2.2, 202 * s.batt, { fill: s.batt < 0.2 ? 'red' : 'ink', line: 0 });
+    d.shape(function (c) { c.moveTo(X + B, 0); c.lineTo(X + D - 8, 0); c.quadraticCurveTo(X + D, 0, X + D, 8); c.lineTo(X + D, 224); c.quadraticCurveTo(X + D, 230, X + D - 6, 230); c.lineTo(X + B, 230); c.closePath(); }, { tone: 0.15, line: 2.2 });
+    for (i = 0; i < 5; i++) d.cylV(X + B + 4, 6 + i * 44.4, 15, 40.4, { line: 0.4, r: 2 });
+    d.rect(X + B + 1, 227 - 224 * s.batt, 2.2, 224 * s.batt, { fill: s.batt < 0.2 ? 'red' : 'ink', line: 0 });
     d.text((s.charging ? 'CHARGING ' : 'TALK LEFT ') + talkLeft + ' MIN', X + D + 8, 130, 4.6, { bg: true });
     if (s.charging) d.flow([[X + D, 210], [X + D + 12, 210], [X + D + 12, 228 + off]], s.t, { speed: 16, line: 0.7 });
     d.pop();
@@ -108,7 +108,7 @@ L.scene({
     { x: X + FX + 8, y: 27, zoom: 3.2, title: 'Earpiece', text: 'A small speaker at the top front, where the ear goes when the phone is held like an ordinary handset.' },
     { x: 22, y: 112, title: 'Push buttons', text: 'A full telephone keypad on the narrow front face. There is no screen, so you dial, check nothing, and press send.' },
     { x: X + FX + 36, y: 108, title: 'Circuit boards', text: 'About thirty small boards packed side by side, shown here in four rows. Together they hold the radio, the dialling logic and the audio circuits that a car phone of the time spread across a whole trunk.', stats: [['Boards', 'About 30']] },
-    { at: function (s) { return [X + B + 11, 150 - s.bp * 120]; }, title: 'Battery pack', text: 'A rechargeable pack that slides down the back of the body and becomes the spine of the phone. A flat pack can be swapped for a fresh one. It gave about 20 minutes of talk and took about 10 hours to recharge. The bar on its inner edge shows what is left.', stats: [['Talk time', 'About 20 min'], ['Charge', 'About 10 h']] },
+    { at: function (s) { return [X + B + 11, 150 - s.bp * 120]; }, title: 'Battery pack', text: 'A rechargeable pack exactly as tall as the body. It slides down the back and, once locked in place, is the spine of the phone. A flat pack can be swapped for a fresh one. It gave about 20 minutes of talk and took about 10 hours to recharge. The bar on its inner edge shows what is left.', stats: [['Talk time', 'About 20 min'], ['Charge', 'About 10 h']] },
     { x: X + 10, y: 212, zoom: 3.2, title: 'Microphone', text: 'In the toe of the foot, which sticks out toward the mouth. Watch the red signal leave it, climb through the boards and go out of the antenna.' },
     { x: 350, y: 110, title: 'Cell site', text: 'A tower that covers one small area, or cell. Because each cell is small, the same radio channels can be used again a few cells away. That idea is what let millions of phones share the air.' }
   ],
