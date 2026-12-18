@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firearms · Brutalist Cutaways</title>
+<meta name="description" content="Fifteen famous firearms from 1873 to 1982, drawn as working cutaways at true size. Pan, zoom, read the parts and run each action.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Firearms · Brutalist Cutaways">
+<meta property="og:description" content="Fifteen famous firearms from 1873 to 1982, sliced open at true size and left running.">
+<meta property="og:url" content="https://living-cutaways.vercel.app/firearms">
+<meta property="og:image" content="https://living-cutaways.vercel.app/thumb-firearms.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://living-cutaways.vercel.app/thumb-firearms.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Swiss poster world, single theme by choice: paper, black ink, one red. Thick rules, square corners, halftone pictures. */
+:root{color-scheme:light;--paper:#ECE9E6;--paper-img:url(paper.jpg);--ink:#0A0A0A;--red:#D0021B;--dot:7px;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1);
+--sans:Archivo,"Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--paper) var(--paper-img) 0 0/512px 512px;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.4;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.lc-mono{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+/* halftone: grey canvas + dot screen, pushed to pure black and white, multiplied onto the paper */
+.lc-ht{position:absolute;inset:0;overflow:hidden;background:#fff;filter:grayscale(1) contrast(40);mix-blend-mode:multiply}
+.lc-ht canvas{display:block;width:100%;height:100%;filter:blur(.7px)}
+.lc-dots{position:absolute;inset:-60%;background:radial-gradient(closest-side,#000,#fff) 0 0/var(--dot) var(--dot);opacity:.47;transform:rotate(22deg);pointer-events:none}
+.lc-k{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#lc-gallery{min-height:100%;padding:32px 24px 48px}
+.lc-wrap{max-width:1392px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+.lc-redbar{height:16px;background:var(--red)}
+.lc-mast{display:flex;flex-direction:column;gap:20px}
+.lc-mast-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}
+.lc-mast h1{margin:0;flex:1 1 520px;font-size:clamp(56px,10.5vw,150px);line-height:.82;font-weight:900;letter-spacing:-.045em;text-transform:uppercase}
+.lc-mast p{margin:0;flex:0 1 380px;font-size:20px;line-height:1.4;font-weight:500}
+.lc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.lc-series{display:flex;flex-wrap:wrap;gap:8px}
+.lc-series a{display:flex;align-items:baseline;gap:12px;min-height:44px;padding:11px 14px;border:3px solid var(--ink);color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:transform 120ms var(--ease-out)}
+.lc-series a[aria-current]{background:var(--ink);color:var(--paper)}
+.lc-series a span{font-weight:500}
+.lc-series a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.lc-series a:not([aria-current]):hover{border-color:var(--red);color:var(--red)}}
+.lc-mast .lc-series-note{flex:none;margin:0;font-size:20px;line-height:1.4;font-weight:500;max-width:60ch}
+.lc-meta div{padding:10px 0}.lc-meta b{display:block;font-weight:700}
+#lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px}
+.lc-card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);border-top:6px solid var(--ink);padding-top:10px}
+.lc-card:focus-visible{border-top-color:var(--red)}.lc-card:focus-visible h2{color:var(--red)}
+@media (hover:hover) and (pointer:fine){.lc-card:hover{border-top-color:var(--red)}.lc-card:hover h2{color:var(--red)}}
+.lc-card:active h2{color:var(--red)}
+.lc-card-top{display:flex;align-items:baseline;justify-content:space-between;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.lc-thumb{position:relative;aspect-ratio:16/10}
+.lc-card h2{margin:0;font-size:34px;line-height:.92;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;text-wrap:balance}
+.lc-card p{margin:0;font-size:16px;line-height:1.4;font-weight:500}
+/* first load only: rules stand, pictures wipe in left to right, text rises. The cover sits over the picture, never around it, so the halftone keeps blending with the paper. */
+.lc-enter .lc-thumb::after{content:"";position:absolute;inset:0;background:var(--paper) var(--paper-img) 0 0/512px 512px fixed;clip-path:inset(0 0 0 100%);animation:lc-wipe 520ms var(--ease-in-out) both;animation-delay:calc(var(--i)*45ms)}
+.lc-enter .lc-card-top,.lc-enter .lc-card h2,.lc-enter .lc-card p{animation:lc-rise 420ms var(--ease-out) both;animation-delay:calc(var(--i)*45ms + 120ms)}
+@keyframes lc-wipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes lc-rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lc-foot-note{border-top:3px solid var(--ink);padding-top:10px;margin:0;font-size:15px;line-height:1.4;font-weight:500;max-width:70ch}
+</style>
+<main id="lc-gallery">
+<div class="lc-wrap">
+<header class="lc-mast">
+<div class="lc-redbar"></div>
+<div class="lc-mast-row">
+<h1>Brutalist<br>Cutaways</h1>
+<p>Famous machines, sliced open at true size and left running. Pan, zoom in, press the controls.</p>
+</div>
+<nav class="lc-series" aria-label="Series"><a href="./">01<span>Consumer electronics</span><span>14</span></a><a href="firearms" aria-current="page">02<span>Firearms</span><span>15</span></a></nav>
+<p class="lc-series-note">Series 02. Fifteen firearms, 1873 to 1982, each drawn to show how its action works.</p>
+<div class="lc-meta">
+<div>Scenes<b id="lc-count">15</b></div>
+<div>Scale<b>True, in millimetres</b></div>
+<div>Period<b>1873&ndash;1982</b></div>
+<div>Print<b>Halftone, black plus one</b></div>
+</div>
+</header>
+<div id="lc-grid"></div>
+<p class="lc-foot-note">Every scene is an original procedural drawing. Outside sizes are true. Internal layouts are simplified to show how each action works, and are not parts drawings.</p>
+</div>
+</main>
+
+<style>
+html.lc-viewing,html.lc-viewing body{overflow:hidden;overscroll-behavior:none}
+#lc-viewer{position:fixed;inset:0;transition:opacity 160ms ease-out;display:flex;flex-direction:column;background:var(--paper) var(--paper-img) 0 0/512px 512px}
+@starting-style{#lc-viewer{opacity:0}}
+.lc-bar{background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding:8px 16px}
+.lc-bar-l{display:flex;align-items:center;gap:20px;min-width:0}
+.lc-back{color:var(--paper);text-decoration:none;padding:13px 0;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.lc-back:hover{color:#fff;text-decoration:underline}}
+.lc-brand{font-weight:900;font-size:20px;letter-spacing:-.01em;text-transform:uppercase;white-space:nowrap}
+.lc-tools{display:flex;flex-wrap:wrap;gap:8px}
+.lc-btn{height:44px;min-width:44px;padding:0 14px;background:var(--ink);color:var(--paper);border:2px solid var(--paper);font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+@media (hover:hover) and (pointer:fine){.lc-btn:hover{background:#333}}
+.lc-btn,.lc-act,#lc-tour-close{transition:transform 120ms var(--ease-out)}
+.lc-btn:active,.lc-act:active:not(:disabled),#lc-tour-close:active{transform:scale(.97)}
+.lc-btn[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.lc-seg{display:flex}.lc-seg .lc-btn+.lc-btn{margin-left:-2px}
+.lc-seg .lc-btn:active,.lc-zoom .lc-btn:active{transform:none}.lc-seg .lc-btn:active{background:#444}
+.lc-seg .lc-btn[aria-pressed="true"]{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.lc-body{flex:1;min-height:0;display:flex}
+.lc-panel{flex:0 0 380px;overflow:auto;padding:24px 20px 32px;border-right:3px solid var(--ink);display:flex;flex-direction:column;gap:18px}
+.lc-panel-top{display:flex;justify-content:space-between;align-items:baseline}
+#lc-year{color:var(--red)}
+#lc-title{margin:0;font-size:44px;line-height:.86;font-weight:900;letter-spacing:-.035em;text-transform:uppercase;overflow-wrap:anywhere}
+#lc-blurb{margin:0;font-size:17px;line-height:1.4;font-weight:500}
+.lc-h{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-top:3px solid var(--ink);padding-top:8px;margin:0}
+.lc-spec{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--ink);font-family:var(--mono);font-size:13px;font-weight:500;text-transform:uppercase}
+.lc-spec b{font-weight:700;text-align:right}
+#lc-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lc-act{min-height:52px;padding:8px 10px;background:var(--paper);border:2px solid var(--ink);text-align:left;display:flex;flex-direction:column;justify-content:center;gap:2px}
+@media (hover:hover) and (pointer:fine){.lc-act:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--ink)}}
+.lc-act[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.lc-act:disabled{opacity:.45;cursor:default}
+.lc-act-l{font-weight:900;font-size:15px;line-height:1.05;text-transform:uppercase;letter-spacing:-.01em}
+.lc-act-s{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;min-height:1em}
+.lc-act[aria-pressed="true"] .lc-act-s{color:#fff}
+.lc-leg>button{display:flex;align-items:center;gap:12px;width:100%;padding:5px 0;min-height:44px;background:none;border:0;text-align:left;font-weight:700;font-size:16px;text-transform:uppercase;line-height:1.1}
+@media (hover:hover) and (pointer:fine){.lc-leg>button:hover .lc-leg-t{color:var(--red)}}
+.lc-leg>button:active .lc-leg-t{color:var(--red)}
+.lc-num{flex:none;width:28px;height:28px;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;font-weight:700}
+.lc-leg.lc-on .lc-num{background:var(--ink)}
+.lc-leg-body{padding:0 0 12px 40px}
+.lc-leg-body p{margin:0 0 6px;font-size:16px;line-height:1.4;font-weight:500}
+.lc-stage{flex:1;min-width:0;position:relative;overflow:hidden;touch-action:none}
+#lc-ink{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline:none}
+#lc-ink:active{cursor:grabbing}
+#lc-ink:focus-visible{box-shadow:inset 0 0 0 3px var(--red)}
+.lc-zoom{position:absolute;right:16px;top:16px;display:flex;flex-direction:column}
+.lc-zoom .lc-btn{background:var(--paper);color:var(--ink);border-color:var(--ink);padding:0;font-size:18px}
+@media (hover:hover) and (pointer:fine){.lc-zoom .lc-btn:hover{background:var(--ink);color:var(--paper)}}
+.lc-zoom .lc-btn:active{background:var(--ink);color:var(--paper)}
+.lc-zoom .lc-btn+.lc-btn{margin-top:-2px}
+#lc-foot{position:absolute;left:16px;right:16px;bottom:14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;pointer-events:none;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.lc-barwrap{display:flex;flex-direction:column;gap:5px}
+#lc-bar{height:10px;border:2px solid var(--ink);background:linear-gradient(90deg,var(--ink) 0 25%,transparent 25% 50%,var(--ink) 50% 75%,transparent 75%)}
+.lc-barlab{display:flex;justify-content:space-between;gap:12px}
+#lc-tour{position:absolute;left:50%;translate:-50% 0;transition:opacity 180ms var(--ease-out),transform 180ms var(--ease-out);bottom:16px;width:min(560px,calc(100% - 32px));background:var(--paper);border:3px solid var(--ink);padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px}
+@starting-style{#lc-tour{opacity:0;transform:translateY(10px)}}
+#lc-tour.lc-instant{transition:none}
+#lc-tour-n{color:var(--red)}
+#lc-tour h3{margin:0;font-size:28px;line-height:.95;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;padding-right:44px}
+#lc-tour p{margin:0;font-size:16px;line-height:1.4;font-weight:500}
+.lc-tour-nav{display:flex;gap:8px;margin-top:4px}
+.lc-tour-nav .lc-btn{flex:1;background:var(--paper);color:var(--ink);border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.lc-tour-nav .lc-btn:hover:not(:disabled){background:var(--ink);color:var(--paper)}}
+.lc-tour-nav .lc-btn:disabled{opacity:.4;cursor:default}
+#lc-tour-close{position:absolute;right:0;top:0;width:44px;height:44px;background:var(--ink);color:var(--paper);border:0;font-size:22px;line-height:1}
+@media (max-width:820px){
+  .lc-body{flex-direction:column-reverse}
+  .lc-panel{flex:0 0 42%;border-right:0;border-top:3px solid var(--ink);padding:16px 16px 24px}
+  #lc-title{font-size:40px}
+  .lc-brand{display:none}
+  .lc-tools{gap:6px}.lc-btn{padding:0 10px}
+  .lc-hint{display:none}
+  .lc-zoom{right:10px;top:10px}
+}
+</style>
+<section id="lc-viewer" hidden>
+<div class="lc-bar">
+<div class="lc-bar-l"><a class="lc-back lc-mono" href="#">&larr; All scenes</a><span class="lc-brand">Brutalist Cutaways</span></div>
+<div class="lc-tools">
+<button id="lc-btn-labels" class="lc-btn" type="button" aria-pressed="true" title="Labels (L)">Labels</button>
+<button id="lc-btn-tour" class="lc-btn" type="button" aria-pressed="false" title="Guided tour (T)">Tour</button>
+<div class="lc-seg" role="group" aria-label="Speed">
+<button id="lc-sp-0" class="lc-btn" type="button" aria-pressed="false" aria-label="Pause" title="Pause (space)">II</button>
+<button id="lc-sp-1" class="lc-btn" type="button" aria-pressed="true" aria-label="Normal speed">1&times;</button>
+<button id="lc-sp-4" class="lc-btn" type="button" aria-pressed="false" aria-label="Four times speed">4&times;</button>
+</div>
+</div>
+</div>
+<div class="lc-body">
+<aside class="lc-panel">
+<div class="lc-panel-top lc-mono"><span id="lc-no"></span><span id="lc-year"></span></div>
+<h1 id="lc-title"></h1>
+<p id="lc-blurb"></p>
+<div id="lc-specs"></div>
+<h2 class="lc-h">Controls</h2>
+<div id="lc-actions"></div>
+<h2 class="lc-h">Parts</h2>
+<div id="lc-legend"></div>
+</aside>
+<div class="lc-stage" id="lc-stage">
+<div class="lc-ht"><canvas id="lc-tone"></canvas><div class="lc-dots"></div></div>
+<canvas id="lc-ink" tabindex="0" aria-label="Animated cutaway drawing. Drag to pan, scroll or pinch to zoom, arrow keys to move, plus and minus to zoom, zero to fit."></canvas>
+<div class="lc-zoom">
+<button id="lc-zoom-in" class="lc-btn" type="button" aria-label="Zoom in">+</button>
+<button id="lc-zoom-out" class="lc-btn" type="button" aria-label="Zoom out">&minus;</button>
+<button id="lc-zoom-fit" class="lc-btn" type="button" aria-label="Show the whole drawing" style="font-size:13px">Fit</button>
+</div>
+<div id="lc-foot">
+<div class="lc-barwrap"><div id="lc-bar"></div><div class="lc-barlab"><span>0</span><span id="lc-bar-l">10 MM</span><span id="lc-scale"></span></div></div>
+<div class="lc-hint">Drag to pan &middot; scroll to zoom &middot; click a number</div>
+</div>
+<div id="lc-tour" hidden>
+<button id="lc-tour-close" type="button" aria-label="End tour">&times;</button>
+<div id="lc-tour-n" class="lc-mono"></div>
+<h3 id="lc-tour-title"></h3>
+<p id="lc-tour-text" aria-live="polite"></p>
+<div class="lc-tour-nav"><button id="lc-tour-prev" class="lc-btn" type="button">&larr; Previous</button><button id="lc-tour-next" class="lc-btn" type="button">Next &rarr;</button></div>
+</div>
+</div>
+</div>
+</section>
+
+<script src="engine.js"></script>
+<script src="guns.js"></script>
+<script src="scenes/saa.js"></script>
+<script src="scenes/win1873.js"></script>
+<script src="scenes/maxim.js"></script>
+<script src="scenes/mauser98.js"></script>
+<script src="scenes/luger.js"></script>
+<script src="scenes/m1911.js"></script>
+<script src="scenes/thompson.js"></script>
+<script src="scenes/garand.js"></script>
+<script src="scenes/ak47.js"></script>
+<script src="scenes/rem870.js"></script>
+<script src="scenes/uzi.js"></script>
+<script src="scenes/sw29.js"></script>
+<script src="scenes/m16.js"></script>
+<script src="scenes/beretta92.js"></script>
+<script src="scenes/glock17.js"></script>
+<script>LC.init();</script>
+</body>
+</html>

@@ -135,7 +135,7 @@ function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.cl
 function $(id) { return document.getElementById(id); }
 
 /* ---------- gallery ---------- */
-var thumbs = [];
+var thumbs = [], baseTitle = document.title;
 function buildGallery() {
   var grid = $('lc-grid'); grid.textContent = '';
   LC.order.forEach(function (id, i) {
@@ -190,13 +190,13 @@ function open(id) {
   document.documentElement.classList.add('lc-viewing'); $('lc-gallery').hidden = true; $('lc-viewer').hidden = false;
   buildPanel(); stageSize(); V.cam = fitNow(); V.fitZ = V.cam.z; showTour();
   if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) setSpeed(0); else setSpeed(V.speed || 1);
-  document.querySelector('.lc-panel').scrollTop = 0; document.title = def.title + ' \u00b7 Brutalist Cutaways'; if (V.started) cK.focus({ preventScroll: true });
+  document.querySelector('.lc-panel').scrollTop = 0; document.title = def.title + ' \u00b7 ' + baseTitle; if (V.started) cK.focus({ preventScroll: true });
   V.last = performance.now(); cancelAnimationFrame(V.raf); V.raf = requestAnimationFrame(frame);
 }
 function close() {
   cancelAnimationFrame(V.raf); V.def = null;
   document.documentElement.classList.remove('lc-viewing'); $('lc-viewer').hidden = true; $('lc-gallery').hidden = false; drawThumbs();
-  document.title = 'Brutalist Cutaways';
+  document.title = baseTitle;
   if (V.id) { window.scrollTo(0, V.scrollY || 0); var card = document.querySelector('.lc-card[href="#' + V.id + '"]'); if (card) card.focus({ preventScroll: true }); V.id = null; }
 }
 /* panning: the middle of the view stays on the drawing. Past the edge it drags heavy, then eases back. */

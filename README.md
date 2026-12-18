@@ -1,6 +1,13 @@
 # Brutalist Cutaways
 
-Fourteen famous consumer machines from 1961 to 2013, drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, take a tour, and press the controls to run each machine.
+Famous machines drawn as animated cross-sections at true size. Pan, zoom, read the numbered parts, and press the controls to run each one. The site is organised in series, one page per category:
+
+| Series | Page | Subject | Scenes |
+|---|---|---|---|
+| 01 | `index.html` | Consumer electronics, 1961 to 2013 | 14 |
+| 02 | `firearms.html` | Firearms, 1873 to 1982 | 15 |
+
+To add a series, copy a page, change its series line, meta row, description and script list, and add a link to the `lc-series` nav on every page.
 
 Plain HTML, CSS and JavaScript. No build step, no dependencies. Fonts load from Google Fonts.
 
@@ -198,7 +205,7 @@ Options: `align`, `base`, `weight`, `sans: true` for Archivo (default is Plex Mo
 - Live screens draw into an offscreen canvas in `update` or `draw` and go on with `d.img()`.
 - Keep motion below about 15 degrees per frame at 30 fps for anything that spins, or it strobes on video and looks wrong at 4×.
 
-## The scenes
+## Series 01, consumer electronics
 
 | # | File | Machine | Views | Notable technique |
 |---|---|---|---|---|
@@ -216,6 +223,28 @@ Options: `align`, `base`, `weight`, `sans: true` for Archivo (default is Plex Mo
 | 12 | `nokia3310.js` | Nokia 3310, 2000 | Front, exploded side | Layers that pull apart, 84 × 48 screen |
 | 13 | `fitbit.js` | Fitbit tracker, 2009 | Front, board, slice, base station | Step detection from a simulated accelerometer trace |
 | 14 | `phantom.js` | DJI Phantom, 2013 | Plan, side | Per-motor thrust driving tilt and turn |
+
+## Series 02, firearms
+
+`firearms.html` loads `guns.js` before its scenes. `guns.js` (`window.LG`) holds the shared parts: cartridge presets, the cartridge and muzzle-flash drawings, the enlarged action block, the revolver cylinder inset, and `LG.make(def)`, one firing-cycle state machine (idle, pull, fire, open, close, reset, empty, reload) that every scene except the Glock is built on. Long guns show the whole profile at true size with the action enlarged below it. Drawings explain how each action works. Outside sizes are true, the insides are simplified, and none of them is a parts drawing.
+
+| # | File | Firearm | Action shown |
+|---|---|---|---|
+| 01 | `saa.js` | Colt Single Action Army, 1873 | Single-action revolver, cylinder inset |
+| 02 | `win1873.js` | Winchester 1873 | Lever and toggle links, tube magazine |
+| 03 | `maxim.js` | Maxim gun, 1884 | Recoil with toggle lock, belt feed |
+| 04 | `mauser98.js` | Mauser Gewehr 98, 1898 | Turn bolt |
+| 05 | `luger.js` | Luger P08, 1908 | Toggle lock |
+| 06 | `m1911.js` | Colt M1911, 1911 | Tilting barrel on a link |
+| 07 | `thompson.js` | Thompson, 1921 | Open bolt blowback, drum |
+| 08 | `garand.js` | M1 Garand, 1936 | Gas piston, en bloc clip |
+| 09 | `ak47.js` | AK-47, 1947 | Long-stroke gas piston |
+| 10 | `rem870.js` | Remington 870, 1950 | Pump |
+| 11 | `uzi.js` | Uzi, 1954 | Open bolt blowback, telescoping bolt |
+| 12 | `sw29.js` | Smith & Wesson Model 29, 1955 | Double-action revolver, cylinder inset |
+| 13 | `m16.js` | M16, 1964 | Gas into the bolt carrier |
+| 14 | `beretta92.js` | Beretta 92, 1975 | Falling locking block |
+| 15 | `glock17.js` | Glock 17, 1982 | Striker fired, tilting barrel (hand-written, not on `LG.make`) |
 
 ## Not in this repo
 

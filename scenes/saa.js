@@ -1,0 +1,51 @@
+/* Colt Single Action Army, cavalry model, sliced lengthways, muzzle left. Millimetres. Outside sizes true, inside simplified. */
+(function () {
+var L = LC, G = LG, C = G.C.c45;
+function st(s) { var cock = s.ph === 'pull' ? L.ease(Math.min(1, s.k / 0.7)) : 0; return { cock: cock, hm: s.ph === 'pull' ? cock : s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.2) : 0, tr: s.ph === 'pull' ? L.clamp((s.k - 0.78) / 0.22, 0, 1) : s.ph === 'fire' ? 1 : s.ph === 'reset' ? 1 - s.k : 0 }; }
+G.make({
+  id: 'saa', title: 'Colt Single Action Army', maker: 'Colt', model: 'Model 1873', year: '1873', cart: 'c45', cap: 6, revolver: true, hud: 5,
+  view: 'SECTION \u00b7 MUZZLE \u2190', fireLabel: 'Cock and fire', times: { pull: 0.9, fire: 0.25, reload: 2.2 }, words: { pull: 'COCKING \u00b7 CYLINDER TURNS', reload: 'LOADING GATE OPEN' },
+  blurb: 'The Peacemaker. Thumbing the hammer back does three jobs at once: it turns the cylinder one sixth of a turn, locks it in line with the barrel, and sets the trigger. The trigger only lets the hammer fall.',
+  specs: [['View', 'Lengthways section'], ['Length', '330 mm'], ['Barrel', '190 mm (7\u00bd in)'], ['Weight', '1,048 g'], ['Cylinder', '6 chambers, .45 Colt']],
+  bounds: { x: -60, y: -62, w: 420, h: 232 },
+  draw: function (d, s, rl) {
+    var q = st(s), top = s.mag > 0 && q.cock > 0.5 ? true : (6 - s.mag === 0 && s.ph !== 'fire'), fired = !top;
+    /* grip, frame, trigger guard */
+    d.shape(function (c) {
+      G.rp(c, [[188, 0], [252, 0], [258, 8, 4], [262, 30, 6], [292, 60, 30], [326, 108, 10], [322, 122, 6], [286, 128, 4], [280, 118, 3], [262, 66, 8], [256, 70, 3], [228, 70, 8], [222, 52, 3], [200, 48, 2], [190, 40, 2], [188, 26]]);
+      G.rp(c, [[196, 3.4], [238, 3.4], [238, 45.6], [196, 45.6]]);
+      G.rp(c, [[230, 50, 2], [256, 50, 2], [258, 58, 4], [252, 66, 4], [234, 66, 5], [229, 58, 3]]);
+    }, { tone: 0.6, line: 0.6, rule: 'evenodd' });
+    /* barrel, front sight, ejector housing */
+    d.rect(0, 2, 190, 17, { tone: 0.62, line: 0.5 }); d.rect(0, 4.8, 196, 11.4, { tone: 0.04, fill: 'paper', line: 0 }); d.line(0, 4.8, 190, 4.8, { line: 0.3 }).line(0, 16.2, 190, 16.2, { line: 0.3 });
+    d.poly([[6, 2], [14, 2], [10, -6]], { fill: 'ink', line: 0 }); d.rr(70, 20, 118, 8, 4, { tone: 0.5, line: 0.45 }); d.rect(78, 23.2, 104, 1.4, { fill: 'ink', line: 0 }); G.zig(d, 84, 24, 180, 24, 30, 2);
+    /* cylinder: top and bottom chambers cut open */
+    d.rect(197, 3.6, 40, 42, { tone: 0.5, line: 0.5 }); d.rect(197, 4.6, 40, 12, { tone: 0.04, fill: 'paper', line: 0.3 }).rect(197, 32.6, 40, 12, { tone: 0.04, fill: 'paper', line: 0.3 });
+    d.rect(186, 23, 62, 2.4, { fill: 'ink', line: 0 });
+    G.cart(d, 237, 10.6, 0, C, !fired); G.cart(d, 237, 38.6, 0, C, s.mag > 2);
+    G.shot(d, s, 204, 0, 10.6, C);
+    /* lockwork: hammer, hand, bolt, trigger, mainspring */
+    d.push(256, 38, -0.95 * q.hm);
+    d.shape(function (c) { G.rp(c, [[-6, 6, 2], [-5, -10, 2], [-13, -24, 1], [-10, -29, 1.5], [-1, -27, 2], [16, -44, 2], [19, -40, 2], [6, -22, 4], [6, 6, 2]]); }, { tone: 0.92, line: 0.5 });
+    d.line(-9, 2, -14, -16 - q.hm * 4, { line: 1.6 }); d.pop();
+    d.circ(256, 38, 1.5, { fill: 'paper', stroke: 'ink', line: 0.4 });
+    d.rect(214, 46.4 + (q.cock > 0.08 && q.cock < 0.8 ? 2.2 : 0), 6, 4, { fill: 'red', line: 0 });
+    d.push(240, 52, -q.tr * 0.22); d.poly([[-2, -4], [8, -6], [9, -3], [2, 0], [1, 13], [-2, 13]], { fill: 'ink', line: 0 }); d.pop();
+    d.shape(function (c) { c.moveTo(260, 44); c.quadraticCurveTo(284 + q.hm * 5, 70, 300, 116); }, { stroke: 'ink', line: 1.4 });
+    /* loading gate, open while reloading */
+    if (rl > 0) { d.rect(238, 6 - Math.sin(rl * Math.PI) * 0, 10, 12, { tone: 0.2, line: 0.4 }); G.cart(d, 252 + (1 - Math.sin(rl * Math.PI)) * 0 + 24 * (1 - (rl * 6 % 1)), 10.6, 0, C); }
+    /* cylinder from behind */
+    d.text('CYLINDER, FROM BEHIND', 30, 54, 4.2); G.cyl(d, s, 62, 110, 34, 9, 6, q.cock - (s.ph === 'pull' ? 0 : 0), 1);
+    d.text(s.ph === 'pull' && q.cock < 1 ? 'TURNING' : 'LOCKED', 104, 112, 4.2);
+  },
+  labels: [
+    { x: 262, y: 8, zoom: 2.2, title: 'Hammer', text: 'Pulled back with the thumb until it clicks. A pointed nose on its face reaches through the frame to hit the primer. Careful owners kept it resting on an empty chamber, which made the six-shooter a five-shooter.' },
+    { x: 244, y: 30, zoom: 3, title: 'Hand', text: 'A thin finger hinged to the hammer. As the hammer goes back the hand rises, catches a tooth on the back of the cylinder and pushes it round one sixth of a turn.' },
+    { x: 217, y: 50, zoom: 3, title: 'Cylinder bolt', text: 'Shown red. It drops out of its notch to let the cylinder turn, then springs back up into the next notch to hold the new chamber exactly in line with the barrel.' },
+    { x: 217, y: 24.5, zoom: 2.2, title: 'Cylinder', text: 'Six chambers bored in one block of steel, turning on a pin through its middle. The slice shows the chamber in line with the barrel and the one opposite it.', stats: [['Chambers', '6'], ['Cartridge', '.45 Colt']] },
+    { x: 130, y: 24, zoom: 2.2, title: 'Ejector rod', text: 'The cylinder does not swing out. Fired cases are poked out one at a time with this spring-loaded rod, through a gate on the right of the frame, and fresh rounds go in the same way.' },
+    { x: 241, y: 58, zoom: 3, title: 'Trigger', text: 'Its tip sits in a notch on the hammer and holds it back. Pulling the trigger does nothing else. That is what single action means.' },
+    { x: 96, y: 10.5, zoom: 1.8, title: 'Barrel', text: 'The cavalry model carried a seven and a half inch barrel. Shorter ones went to the artillery and to civilians.', stats: [['Length', '190 mm']] }
+  ]
+});
+})();

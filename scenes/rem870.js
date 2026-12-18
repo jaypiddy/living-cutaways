@@ -1,0 +1,51 @@
+/* Remington 870, 28 inch barrel. Top: whole gun at true size, muzzle left. Below: the action, enlarged. Millimetres. Inside simplified. */
+(function () {
+var L = LC, G = LG, C = G.C.g12, OX = 330, OY = 330, S = 2.2, TR = 92;
+function A(x, y) { return [OX + S * x, OY + S * y]; }
+function up(s) { return s.ph === 'open' ? 0 : s.ph === 'close' ? L.clamp((1 - s.b) / 0.45, 0, 1) * (s.b > 0.15 ? 1 : s.b / 0.15) : 0; }
+G.make({
+  id: 'rem870', title: 'Remington 870', maker: 'Remington', model: 'Model 870', year: '1950', cart: 'g12', cap: 5, hud: 12, caseScale: S, grav: 900, caseStop: 800,
+  view: 'WHOLE GUN \u00b7 MUZZLE \u2190', cycleLabel: 'Pump', times: { open: 0.5, close: 0.55, reload: 2 }, words: { open: 'PUMP BACK \u00b7 SHELL OUT', close: 'PUMP FORWARD \u00b7 NEXT SHELL IN' },
+  blurb: 'The best-selling shotgun ever made, more than eleven million of them. The wooden grip under the barrel is the handle of the mechanism. Pull it back and the spent shell flies out. Push it forward and a fresh one is lifted and chambered.',
+  specs: [['Views', 'Whole gun, action enlarged 2.2\u00d7'], ['Length', 'About 1,230 mm'], ['Barrel', '711 mm (28 in)'], ['Weight', '3.2 to 3.6 kg'], ['Magazine', '4 shells in a tube, 12 gauge']],
+  bounds: { x: -60, y: -100, w: 1350, h: 710 }, port: function () { var p = A(60, 2); return [p[0], p[1], 150, -420, 6]; }, ejectAt: 0.75,
+  draw: function (d, s, rl) {
+    var i, xb = s.b * TR, cu = up(s), n = rl > 0.5 ? 4 : s.mag, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : 1;
+    /* ---- whole gun ---- */
+    G.out(d, [[902, 4], [950, 2, 12], [1226, 22, 4], [1232, 90, 30], [1226, 146, 3], [1204, 146, 3], [960, 66, 30], [902, 62]], { tone: 0.55, line: 1 });
+    d.rect(0, 0, 713, 21, { tone: 0.7, line: 1 }); d.circ(8, -3, 3, { fill: 'ink', line: 0 }); d.rr(330, 24, 384, 22, 6, { tone: 0.5, line: 0.9 }); d.rect(324, 22, 12, 26, { fill: 'ink', line: 0 });
+    d.rect(711, -3, 192, 66, { tone: 0.82, line: 1.1 }); d.rect(760, 8, 70, 22, { tone: 0.3, line: 0.6 });
+    d.rr(490 + xb, 16, 170, 38, 10, { tone: 0.55, line: 1 }); for (i = 0; i < 9; i++) d.line(510 + xb + i * 16, 22, 510 + xb + i * 16, 48, { line: 0.6 }); d.rect(660 + xb, 34, 60, 4, { fill: 'ink', line: 0 });
+    G.out(d, [[818, 63, 2], [886, 63, 3], [888, 74, 6], [876, 86, 6], [830, 86, 6], [818, 74, 4]], { stroke: 'ink', line: 2.4 });
+    G.shot(d, s, 700, 0, 10.5, C);
+    d.poly([[711, 70], [OX - 110 * S, OY - 38 * S], [OX + 232 * S, OY - 38 * S], [903, 70]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
+    d.text('THE ACTION \u00b7 ENLARGED 2.2 TIMES', OX - 108 * S, OY - 22 * S - 12, 12);
+    G.block(d, OX, OY, S, function () {
+      /* barrel and chamber above, magazine tube below */
+      d.rect(-108, 2, 128, 26, { tone: 0.7, line: 0.4 }); d.rect(-108, 5.5, 128, 19, { tone: 0.04, fill: 'paper', line: 0 }); d.rect(-52, 4.6, 72, 20.8, { tone: 0.04, fill: 'paper', line: 0.15 });
+      d.rect(-108, 32, 112, 25, { tone: 0.5, line: 0.35 }); d.rect(-108, 34, 112, 21, { tone: 0.04, fill: 'paper', line: 0 });
+      d.shape(function (c) { c.rect(18, -3, 216, 74); c.rect(20, 0, 212, 68); }, { tone: 0.82, line: 0.4, rule: 'evenodd' }); d.rect(4, 30, 16, 28, { fill: 'paper', tone: 0.04, line: 0 }); d.rect(40, -4, 84, 5, { fill: 'paper', tone: 0.04, line: 0 });
+      var nt = Math.min(2, n); for (i = 0; i < nt; i++) G.cart(d, 2 - i * 62, 44.5, 0, C); G.zig(d, -108, 44.5, -60 - (nt - 1) * 62 - (nt ? 0 : -60), 44.5, 12, 8, { open: true, stroke: 'ink', line: 0.2 });
+      /* action bars from the fore-end to the slide block under the bolt */
+      d.rect(-108 + xb, 28.6, 176, 2.6, { fill: 'ink', line: 0 }); d.rect(40 + xb, 26, 70, 9, { tone: 0.6, line: 0.35 });
+      /* bolt, with a locking block that rises into the barrel extension */
+      d.rect(20 + xb, 5, 96, 20, { tone: 0.9, line: 0.4 }); d.rect(36 + xb, 1 + Math.min(1, s.b * 8) * 4, 16, 6, { fill: 'red', line: 0 }); d.rect(21 + xb + (s.ph === 'fire' && s.k < 0.3 ? -2 : 0), 14.2, 94, 1.6, { fill: 'paper', line: 0 });
+      /* shell lifter */
+      d.push(118, 58, cu * 0.42); d.rect(-98, -3, 100, 4, { fill: 'ink', line: 0 }); d.pop();
+      if (s.ph === 'close' && s.feed) G.cart(d, Math.min(82, 20 + xb), L.lerp(44.5, 15, cu), cu < 1 ? cu * 0.12 : 0, C);
+      if (s.ch && s.b <= 0) G.cart(d, 20, 15, 0, C); if (s.spent) G.cart(d, 20 + xb, 15, 0, C, false); if (s.live) G.cart(d, 20 + xb, 15, 0, C);
+      G.shot(d, s, -40, -108, 15, C, 1, false);
+      d.push(160, 62, -1.3 * (1 - hm) + 0.1); d.shape(function (c) { G.rp(c, [[-5, 6, 2], [-5, -26, 2], [0, -32, 2], [7, -28, 2], [6, 6, 2]]); }, { fill: 'ink', line: 0 }); d.pop();
+      d.push(190, 66, -s.p * 0.2); d.poly([[-14, -5], [4, -5], [4, -2], [1, 0], [3, 18], [-1, 18], [-3, 0]], { fill: 'ink', line: 0 }); d.pop();
+    });
+  },
+  labels: [
+    { at: function (s) { return [575 + s.b * TR, 35]; }, zoom: 1.4, title: 'Fore-end', text: 'The pump. It slides back and forth along the magazine tube. Everything else in the gun is driven by this one movement of the supporting hand.' },
+    { at: function (s) { return A(-30 + s.b * TR, 30); }, zoom: 2, title: 'Action bars', text: 'Two steel bars, one each side, join the fore-end to the bolt. Earlier pump guns used one. Two stop the mechanism twisting and binding when it is worked hard.' },
+    { at: function (s) { return A(44 + s.b * TR, 4); }, zoom: 2.4, title: 'Locking block', text: 'Shown red. When the bolt is fully forward the block is pushed up into a notch in the rear of the barrel, so the barrel and bolt are locked directly to each other. The first movement of the pump pulls it down.' },
+    { at: function () { return A(70, 58); }, zoom: 2.2, title: 'Shell lifter', text: 'A hinged tray in the floor of the receiver. A shell released from the magazine lands on it, and as the bolt comes forward the tray swings up and presents the shell to the chamber. Fresh shells are loaded past it, from underneath.' },
+    { at: function () { return A(-60, 44.5); }, zoom: 2, title: 'Tube magazine', text: 'Shells lie nose to tail under the barrel, pushed rearward by a spring. Four fit in the standard tube, and a fifth in the chamber.', stats: [['Shells', '4 + 1'], ['Gauge', '12']] },
+    { at: function () { return A(80, -2); }, zoom: 2, title: 'Ejection port', text: 'The empty shell is thrown out of the right side of the receiver. Loading is from below, so nothing spent crosses the shooter\u2019s line of sight.' }
+  ]
+});
+})();

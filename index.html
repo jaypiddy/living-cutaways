@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brutalist Cutaways</title>
-<meta name="description" content="Fourteen famous consumer machines from 1961 to 2013, sliced open at true size and left running. Pan, zoom, read the parts and press the controls.">
+<meta name="description" content="Famous machines drawn as working cutaways at true size. Series 01 is consumer electronics, series 02 is firearms. Pan, zoom, read the parts and press the controls.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Brutalist Cutaways">
-<meta property="og:description" content="Fourteen famous consumer machines from 1961 to 2013, sliced open at true size and left running.">
+<meta property="og:description" content="Famous machines, sliced open at true size and left running. Two series so far: consumer electronics and firearms.">
 <meta property="og:url" content="https://living-cutaways.vercel.app/">
 <meta property="og:image" content="https://living-cutaways.vercel.app/thumb.jpg">
 <meta property="og:image:width" content="1200">
@@ -47,6 +47,13 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 .lc-mast h1{margin:0;flex:1 1 520px;font-size:clamp(56px,10.5vw,150px);line-height:.82;font-weight:900;letter-spacing:-.045em;text-transform:uppercase}
 .lc-mast p{margin:0;flex:0 1 380px;font-size:20px;line-height:1.4;font-weight:500}
 .lc-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.lc-series{display:flex;flex-wrap:wrap;gap:8px}
+.lc-series a{display:flex;align-items:baseline;gap:12px;min-height:44px;padding:11px 14px;border:3px solid var(--ink);color:var(--ink);text-decoration:none;font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;transition:transform 120ms var(--ease-out)}
+.lc-series a[aria-current]{background:var(--ink);color:var(--paper)}
+.lc-series a span{font-weight:500}
+.lc-series a:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.lc-series a:not([aria-current]):hover{border-color:var(--red);color:var(--red)}}
+.lc-mast .lc-series-note{flex:none;margin:0;font-size:20px;line-height:1.4;font-weight:500;max-width:60ch}
 .lc-meta div{padding:10px 0}.lc-meta b{display:block;font-weight:700}
 #lc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 24px}
 .lc-card{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:var(--ink);border-top:6px solid var(--ink);padding-top:10px}
@@ -70,8 +77,10 @@ button{font:inherit;color:inherit;cursor:pointer;border-radius:0}
 <div class="lc-redbar"></div>
 <div class="lc-mast-row">
 <h1>Brutalist<br>Cutaways</h1>
-<p>Fourteen consumer machines, 1961 to 2013, sliced open at true size and left running. Pan, zoom in, press the controls.</p>
+<p>Famous machines, sliced open at true size and left running. Pan, zoom in, press the controls.</p>
 </div>
+<nav class="lc-series" aria-label="Series"><a href="./" aria-current="page">01<span>Consumer electronics</span><span>14</span></a><a href="firearms">02<span>Firearms</span><span>15</span></a></nav>
+<p class="lc-series-note">Series 01. Fourteen consumer machines, 1961 to 2013.</p>
 <div class="lc-meta">
 <div>Scenes<b id="lc-count">14</b></div>
 <div>Scale<b>True, in millimetres</b></div>
