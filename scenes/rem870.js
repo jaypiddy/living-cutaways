@@ -10,7 +10,7 @@ G.make({
   specs: [['Views', 'Whole gun, action enlarged 2.2\u00d7'], ['Length', 'About 1,230 mm'], ['Barrel', '711 mm (28 in)'], ['Weight', '3.2 to 3.6 kg'], ['Magazine', '4 shells in a tube, 12 gauge']],
   bounds: { x: -60, y: -100, w: 1350, h: 710 }, port: function () { var p = A(60, 2); return [p[0], p[1], 150, -420, 6]; }, ejectAt: 0.75,
   draw: function (d, s, rl) {
-    var i, xb = s.b * TR, cu = up(s), n = rl > 0.5 ? 4 : s.mag, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : 1;
+    var i, xb = s.b * TR, cu = up(s), n = rl > 0.5 ? 4 : s.mag, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : (s.spent && s.b <= 0.001) ? 0 : 1, fp = hm < 0.05 ? 2.2 : 0;
     /* ---- whole gun ---- */
     G.out(d, [[902, 4], [950, 2, 12], [1226, 22, 4], [1232, 90, 30], [1226, 146, 3], [1204, 146, 3], [960, 66, 30], [902, 62]], { tone: 0.55, line: 1 });
     d.rect(0, 0, 713, 21, { tone: 0.7, line: 1 }); d.circ(8, -3, 3, { fill: 'ink', line: 0 }); d.rr(330, 24, 384, 22, 6, { tone: 0.5, line: 0.9 }); d.rect(324, 22, 12, 26, { fill: 'ink', line: 0 });
@@ -29,14 +29,18 @@ G.make({
       /* action bars from the fore-end to the slide block under the bolt */
       d.rect(-108 + xb, 28.6, 176, 2.6, { fill: 'ink', line: 0 }); d.rect(40 + xb, 26, 70, 9, { tone: 0.6, line: 0.35 });
       /* bolt, with a locking block that rises into the barrel extension */
-      d.rect(20 + xb, 5, 96, 20, { tone: 0.9, line: 0.4 }); d.rect(36 + xb, 1 + Math.min(1, s.b * 8) * 4, 16, 6, { fill: 'red', line: 0 }); d.rect(21 + xb + (s.ph === 'fire' && s.k < 0.3 ? -2 : 0), 14.2, 94, 1.6, { fill: 'paper', line: 0 });
+      d.rect(20 + xb, 5, 96, 20, { tone: 0.9, line: 0.4 }); d.rect(36 + xb, 1 + Math.min(1, s.b * 8) * 4, 16, 6, { fill: 'red', line: 0 });
+      /* firing pin: a rod through the bolt, held back from the bolt face by a spring until the hammer hits its rear end */
+      d.rect(20 + xb, 13.4, 96, 3.2, { fill: 'paper', line: 0 }); d.rect(86 + xb, 11.6, 24, 6.8, { fill: 'paper', line: 0.2 }); G.zig(d, 87 + xb, 15, 105 + xb - fp, 15, 7, 2.6, { open: true, stroke: 'ink', line: 0.2 });
+      d.rect(21.8 + xb - fp, 14.3, 97, 1.4, { fill: 'ink', line: 0 }); d.rect(105 + xb - fp, 12.2, 2.2, 5.6, { fill: 'ink', line: 0 });
       /* shell lifter */
       d.push(118, 58, cu * 0.42); d.rect(-98, -3, 100, 4, { fill: 'ink', line: 0 }); d.pop();
       if (s.ph === 'close' && s.feed) G.cart(d, Math.min(82, 20 + xb), L.lerp(44.5, 15, cu), cu < 1 ? cu * 0.12 : 0, C);
       if (s.ch && s.b <= 0) G.cart(d, 20, 15, 0, C); if (s.spent) G.cart(d, 20 + xb, 15, 0, C, false); if (s.live) G.cart(d, 20 + xb, 15, 0, C);
       G.shot(d, s, -40, -108, 15, C, 1, false);
-      d.push(160, 62, -1.3 * (1 - hm) + 0.1); d.shape(function (c) { G.rp(c, [[-5, 6, 2], [-5, -26, 2], [0, -32, 2], [7, -28, 2], [6, 6, 2]]); }, { fill: 'ink', line: 0 }); d.pop();
-      d.push(190, 66, -s.p * 0.2); d.poly([[-14, -5], [4, -5], [4, -2], [1, 0], [3, 18], [-1, 18], [-3, 0]], { fill: 'ink', line: 0 }); d.pop();
+      /* hammer: pivots under the bolt, swings up and forward onto the rear of the firing pin; the bolt rides back over it to cock it */
+      d.push(130, 56, -0.2 + 1.42 * hm); d.shape(function (c) { G.rp(c, [[-5, 6, 2], [-5, -34, 1], [-9, -37, 1], [-9, -45, 1], [3, -45, 3], [6, 6, 2]]); }, { fill: 'ink', line: 0 }); d.pop(); d.circ(130, 56, 1.6, { fill: 'paper', line: 0 });
+      d.push(178, 66, -s.p * 0.2); d.poly([[-14, -5], [4, -5], [4, -2], [1, 0], [3, 18], [-1, 18], [-3, 0]], { fill: 'ink', line: 0 }); d.pop();
     });
   },
   labels: [
@@ -45,6 +49,7 @@ G.make({
     { at: function (s) { return A(44 + s.b * TR, 4); }, zoom: 2.4, title: 'Locking block', text: 'Shown red. When the bolt is fully forward the block is pushed up into a notch in the rear of the barrel, so the barrel and bolt are locked directly to each other. The first movement of the pump pulls it down.' },
     { at: function () { return A(70, 58); }, zoom: 2.2, title: 'Shell lifter', text: 'A hinged tray in the floor of the receiver. A shell released from the magazine lands on it, and as the bolt comes forward the tray swings up and presents the shell to the chamber. Fresh shells are loaded past it, from underneath.' },
     { at: function () { return A(-60, 44.5); }, zoom: 2, title: 'Tube magazine', text: 'Shells lie nose to tail under the barrel, pushed rearward by a spring. Four fit in the standard tube, and a fifth in the chamber.', stats: [['Shells', '4 + 1'], ['Gauge', '12']] },
+    { at: function (s) { return A(62 + s.b * TR, 15); }, zoom: 2.4, title: 'Firing pin', text: 'A steel rod running through the bolt. A small spring holds its tip back inside the bolt face, so it cannot touch the shell while the action is being worked. When the trigger releases the hammer, the hammer swings up, hits the back of the pin and drives the tip into the primer.' },
     { at: function () { return A(80, -2); }, zoom: 2, title: 'Ejection port', text: 'The empty shell is thrown out of the right side of the receiver. Loading is from below, so nothing spent crosses the shooter\u2019s line of sight.' }
   ]
 });
