@@ -8,7 +8,7 @@ G.make({
   view: 'WHOLE GUN \u00b7 MUZZLE \u2190', cycleLabel: 'Pump', times: { open: 0.5, close: 0.55, reload: 2 }, words: { open: 'PUMP BACK \u00b7 SHELL OUT', close: 'PUMP FORWARD \u00b7 NEXT SHELL IN' },
   blurb: 'The best-selling shotgun ever made, more than eleven million of them. The wooden grip under the barrel is the handle of the mechanism. Pull it back and the spent shell flies out. Push it forward and a fresh one is lifted and chambered.',
   specs: [['Views', 'Whole gun, action enlarged 2.2\u00d7'], ['Length', 'About 1,230 mm'], ['Barrel', '711 mm (28 in)'], ['Weight', '3.2 to 3.6 kg'], ['Magazine', '4 shells in a tube, 12 gauge']],
-  bounds: { x: -60, y: -100, w: 1350, h: 710 }, port: function () { var p = A(60, 2); return [p[0], p[1], 150, -420, 6]; }, ejectAt: 0.75,
+  bounds: { x: -150, y: -100, w: 1440, h: 710 }, port: function () { var p = A(60, 2); return [p[0], p[1], 150, -420, 6]; }, ejectAt: 0.75,
   draw: function (d, s, rl) {
     var i, xb = s.b * TR, cu = up(s), n = rl > 0.5 ? 4 : s.mag, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : (s.spent && s.b <= 0.001) ? 0 : 1, fp = hm < 0.05 ? 2.2 : 0;
     /* ---- whole gun ---- */
