@@ -32,7 +32,7 @@ G.make = function (def) {
   var T = { pull: 0.45, fire: 0.2, open: 0.4, close: 0.45, reset: 0.3, reload: 1.8, click: 0.3 }, k; for (k in def.times || {}) T[k] = def.times[k];
   var rounds = function (s) { return s.mag + (s.ch ? 1 : 0); };
   LC.scene({
-    id: def.id, title: def.title, maker: def.maker, model: def.model, year: def.year, blurb: def.blurb, specs: def.specs, bounds: def.bounds, lw: def.lw || 0.35, thumbT: def.thumbT || 1.6, labels: def.labels, tour: [],
+    id: def.id, title: def.title, maker: def.maker, model: def.model, year: def.year, blurb: def.blurb, specs: def.specs, bounds: def.bounds, fine: true, dot: def.dot || (def.bounds.w > 600 ? 3.5 : 4.5), lw: def.lw || 0.35, thumbT: def.thumbT || 1.6, labels: def.labels, tour: [],
     init: function () { return { ph: 'idle', pt: 0, k: 0, p: 0, b: def.openBolt ? 1 : 0, f: -1, r: 0, ch: !def.openBolt && !def.revolver, spent: false, live: false, ej: false, feed: false, mag: def.cap - (def.openBolt || def.revolver ? 0 : 1), idx: 0, burst: 0, shots: 0, demo: true, wait: 0.8, cases: [] }; },
     update: function (s, dt) {
       var i, c, d = T[s.ph] || 1; s.pt += dt; s.k = Math.min(1, s.pt / d); var end = s.pt >= d;
