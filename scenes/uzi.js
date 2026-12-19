@@ -37,7 +37,7 @@ G.make({
       /* barrel, reaching halfway back through the body */
       d.rect(-40, 10, 225, 16, { tone: 0.7, line: 0.4 }); d.rect(-40, 13.5, 196, 9, { tone: 0.04, fill: 'paper', line: 0 }); d.rect(156, 12.8, 29, 10.4, { tone: 0.04, fill: 'paper', line: 0.15 }); d.rect(-12, 5, 16, 26, { fill: 'ink', line: 0 });
       /* telescoping bolt: a long hood over the barrel and a block behind the breech */
-      d.shape(function (c) { c.rect(95 + xb, 0.5, 155, 8.5); c.rect(185 + xb, 9, 65, 29); }, { tone: 0.92, line: 0.45 });
+      d.shape(function (c) { c.rect(120 + xb, 0.5, 130, 8.5); c.rect(185 + xb, 9, 65, 29); }, { tone: 0.92, line: 0.45 });
       d.rect(185 + xb - 1.6, 17.2, 3, 1.6, { fill: 'ink', line: 0 }); d.rect(206 + xb, 32, 10, 6, { fill: 'paper', line: 0.3 });
       /* return spring and its rod, running into the back of the bolt */
       d.rect(214 + xb, 3, 36, 12, { fill: 'paper', line: 0.3 }); G.zig(d, 216 + xb, 9, 366, 9, 22, 4, { open: true, stroke: 'ink', line: 0.22 }); d.rect(216 + xb, 8.3, 150 - xb, 1.4, { fill: 'ink', line: 0 }); d.rect(362, 1, 6, 30, { tone: 0.5, line: 0.3 });
@@ -62,7 +62,7 @@ G.make({
     });
   },
   labels: [
-    { at: function (s) { return A(140 + s.b * TR, 5); }, zoom: 1.7, title: 'Telescoping bolt', text: 'The bolt is hollowed out so that it slides over the back of the barrel like a sleeve. Most of its weight sits ahead of the breech, around the barrel. That is what makes the whole gun so short.' },
+    { at: function (s) { return A(150 + s.b * TR, 5); }, zoom: 1.7, title: 'Telescoping bolt', text: 'The bolt is hollowed out so that its front slides over the back of the barrel like a sleeve. A good part of its weight sits ahead of the breech, around the barrel. That is what makes the whole gun so short.' },
     { at: function () { return A(60, 18); }, zoom: 1.6, title: 'Barrel', text: 'It runs far back into the body, so more than half of it is hidden. The cartridge is chambered directly above the hand that holds the gun, which keeps the weight balanced over the grip.', stats: [['Length', '260 mm']] },
     { at: function (s) { return A(218 + s.b * TR, 26); }, zoom: 2, title: 'Breech block', text: 'The solid part of the bolt behind the cartridge. Nothing locks it to the barrel. Its weight and the spring hold the breech shut for the instant that matters, and the recoil of the shot then throws it back. This is blowback.' },
     { at: function () { return A(264, 44); }, zoom: 2.2, title: 'Sear', text: 'The catch that holds the bolt back when the gun is ready. The chamber stays empty until the trigger is pulled. The trigger drops the catch, the bolt runs forward, picks up a round and fires it as it closes.' },

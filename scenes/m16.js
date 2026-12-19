@@ -21,7 +21,7 @@ G.make({
     G.out(d, [[530, -14], [541, -44, 6], [676, -48, 4], [694, -40, 3], [700, -14]], { stroke: 'ink', line: 3.4 }); d.rect(672, -57, 22, 12, { fill: 'ink', line: 0 });
     G.out(d, [[666, 68, 2], [706, 66, 2], [750, 152, 5], [702, 160, 5]], { tone: 0.5, line: 1 });
     d.poly([[604, 72], [606, 88], [660, 90], [668, 70]], { stroke: 'ink', line: 2.2, open: true }); d.poly([[641, 70], [638, 85]], { stroke: 'ink', line: 2.6, open: true });
-    d.push(mo * 0.05, mo); G.out(d, [[540, 60], [600, 60], [602, 140, 2], [544, 142, 2]], { tone: 0.72, line: 1 }); d.line(556, 70, 558, 138, { line: 0.5 }); d.line(584, 70, 586, 138, { line: 0.5 }); d.pop();
+    d.push(mo * 0.05, mo); G.out(d, [[548, 60], [606, 60], [608, 132, 2], [552, 134, 2]], { tone: 0.72, line: 1 }); d.line(564, 70, 566, 130, { line: 0.5 }); d.line(591, 70, 593, 130, { line: 0.5 }); d.pop();
     G.shot(d, s, 540, 0, 7, C);
     d.poly([[526, 76], [OX - 46 * S, OY - 44 * S], [OX + 400 * S, OY - 44 * S], [986, 130]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.1 TIMES', OX - 44 * S, OY - 28 * S - 12, 10);
