@@ -16,7 +16,7 @@ G.make({
     d.rect(0, 5, 152, 11, { tone: 0.7, line: 0.9 }); d.rect(8, -4, 6, 9, { fill: 'ink', line: 0 }); d.rect(735, 2, 202, 17, { tone: 0.82, line: 1 }); d.rect(620, -8, 60, 8, { fill: 'ink', line: 0 });
     d.rect(120, 2, 14, 30, { fill: 'ink', line: 0 }).rect(430, 0, 12, 34, { fill: 'ink', line: 0 });
     G.out(d, [[850, 50, 2], [925, 50, 3], [928, 62, 6], [915, 74, 6], [862, 74, 6], [850, 62, 4]], { stroke: 'ink', line: 2.4 });
-    d.rect(790 + xb, 6, 130, 10, { tone: 0.3, line: 0.7 }); d.circ(912 + xb, 11 + 12 - m.lift * 30, 8, { tone: 0.9, line: 0.8 });
+    d.rect(790 + xb, 6, 130, 10, { tone: 0.3, line: 0.7 }); d.line(912 + xb, 11, 912 + xb, 23 - m.lift * 30, { line: 4 }); d.circ(912 + xb, 23 - m.lift * 30, 9, { tone: 0.9, line: 0.9 });
     G.shot(d, s, 730, 0, 10.5, C);
     d.poly([[735, 60], [OX - 78 * S, OY - 36 * S], [OX + 268 * S, OY - 36 * S], [940, 86]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.6 TIMES', OX - 76 * S, OY - 20 * S - 10, 12);

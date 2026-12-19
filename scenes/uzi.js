@@ -7,21 +7,29 @@ G.make({
   view: 'WHOLE GUN \u00b7 STOCK FOLDED \u00b7 MUZZLE \u2190', times: { pull: 0.3, fire: 0.12, open: 0.3, close: 0.3, reload: 2 }, words: { idle: 'READY \u00b7 BOLT HELD OPEN', close: 'BOLT FORWARD', open: 'BLOWN BACK \u00b7 CASE OUT' },
   blurb: 'A submachine gun short enough to carry like a pistol. The trick is the bolt: most of it rides forward over the barrel instead of sitting behind it, so the barrel can reach far back into the body and the magazine can go up through the grip.',
   specs: [['Views', 'Whole gun, action enlarged 1.8\u00d7'], ['Length', '470 mm folded, 640 mm open'], ['Barrel', '260 mm'], ['Weight', '3.5 kg'], ['Magazine', '25 or 32 rounds, 9 \u00d7 19 mm'], ['Rate of fire', '600 a minute']],
-  bounds: { x: -100, y: -64, w: 830, h: 590 }, port: function () { var p = A(205, 2); return [p[0], p[1], 130, -430, 8]; }, ejectAt: 0.6,
+  bounds: { x: -100, y: -84, w: 830, h: 610 }, port: function () { var p = A(205, 2); return [p[0], p[1], 130, -430, 8]; }, ejectAt: 0.6,
   draw: function (d, s, rl) {
     var i, xb = s.b * TR, mo = Math.sin(Math.min(1, rl) * Math.PI) * 60;
     /* ---- whole gun ---- */
-    d.rect(0, 5, 80, 10, { tone: 0.7, line: 0.9 }); d.rect(66, 0, 14, 20, { fill: 'ink', line: 0 });
-    d.rect(445, 8, 25, 36, { tone: 0.6, line: 0.9 }); d.rect(300, 42, 150, 9, { tone: 0.6, line: 0.8 }); d.rect(300, 52, 128, 8, { tone: 0.6, line: 0.8 }); d.rect(292, 40, 12, 24, { fill: 'ink', line: 0 });
-    d.rect(78, -10, 367, 52, { tone: 0.82, line: 1.1 }); d.rect(112, 2, 300, 1.4, { fill: 'ink', line: 0 }); d.rect(112, 26, 300, 1.4, { fill: 'ink', line: 0 }); d.rect(250, 8, 34, 12, { fill: 'ink', line: 0 });
-    d.rect(98, -24, 5, 14, { fill: 'ink', line: 0 }); d.rect(90, -18, 3, 8, { fill: 'ink', line: 0 }); d.rect(108, -18, 3, 8, { fill: 'ink', line: 0 }); d.rect(414, -24, 6, 14, { fill: 'ink', line: 0 });
-    d.rect(196, -15, 18, 5, { fill: 'ink', line: 0 }); d.circ(205, -18, 6, { tone: 0.9, line: 0.8 });
-    G.out(d, [[100, 42, 2], [206, 42, 2], [206, 60, 5], [104, 60, 5]], { tone: 0.55, line: 1 });
-    d.poly([[208, 44], [208, 70], [214, 76], [262, 76]], { stroke: 'ink', line: 2.2, open: true }); d.push(246, 46, -s.p * 0.25); d.poly([[-3, 0], [3, 0], [1, 20], [-3, 18]], { fill: 'ink', line: 0 }); d.pop();
-    d.push(0, mo); d.rect(268, 96, 26, 82, { tone: 0.8, line: 0.9 }); d.rect(266, 174, 30, 5, { fill: 'ink', line: 0 }); d.pop();
-    G.out(d, [[262, 42, 2], [300, 42, 2], [302, 132, 5], [264, 132, 5]], { tone: 0.55, line: 1 }); d.rect(300, 62, 4, 44, { fill: 'ink', line: 0 });
+    d.rect(0, 2, 66, 16, { tone: 0.7, line: 0.9 }); d.rect(64, -5, 26, 30, { fill: 'ink', line: 0 });
+    /* receiver, sights in round guards, cocking knob */
+    d.rect(90, -23, 350, 63, { tone: 0.82, line: 1.1 }); d.rect(90, -13, 350, 1.2, { fill: 'ink', line: 0 }); d.rect(252, -8, 40, 15, { fill: 'ink', line: 0 }); d.rr(330, -7, 92, 6, 3, { tone: 0.6, line: 0.5 }); d.rr(330, 5, 92, 6, 3, { tone: 0.6, line: 0.5 });
+    G.out(d, [[94, -23], [94, -34, 8], [110, -45, 10], [126, -34, 8], [126, -23]], { tone: 0.82, line: 1 }); d.circ(110, -32, 6, { fill: 'paper', line: 0.6 }); d.rect(108.8, -37, 2.4, 10, { fill: 'ink', line: 0 });
+    G.out(d, [[398, -23], [398, -36, 8], [416, -48, 12], [434, -36, 8], [434, -23]], { tone: 0.82, line: 1 }); d.circ(416, -34, 7, { fill: 'paper', line: 0.6 }); d.rect(414.5, -38, 3, 8, { fill: 'ink', line: 0 });
+    d.rect(183, -28, 8, 6, { fill: 'ink', line: 0 }); d.rr(177, -41, 20, 14, 3, { tone: 0.9, line: 0.8 });
+    /* ribbed handguard wrapped round the lower front of the receiver */
+    G.out(d, [[92, -3, 3], [217, -3, 3], [217, 40, 4], [92, 40, 4]], { tone: 0.5, line: 1 }); for (i = 0; i < 14; i++) d.line(102 + i * 8, 2, 102 + i * 8, 35, { line: 0.5 });
+    /* trigger housing, guard and trigger */
+    d.rect(221, 16, 116, 24, { tone: 0.7, line: 0.8 });
+    d.poly([[220, 40], [220, 70], [226, 76], [269, 76]], { stroke: 'ink', line: 2.2, open: true }); d.push(254, 42, -s.p * 0.25); d.poly([[-3, 0], [3, 0], [1, 20], [-3, 18]], { fill: 'ink', line: 0 }); d.pop();
+    /* folded stock: strut plate along the rear of the receiver, brace, butt plate hanging down behind */
+    d.rr(338, 12, 122, 34, 4, { tone: 0.6, line: 0.9 }); d.rr(350, 22, 70, 8, 4, { tone: 0.82, line: 0.5 }); d.poly([[452, 108], [404, 46]], { stroke: 'ink', line: 3.4, open: true });
+    G.out(d, [[446, 30, 3], [470, 26, 4], [470, 126, 5], [455, 133, 4], [448, 62, 4]], { tone: 0.6, line: 0.9 });
+    /* magazine and grip */
+    d.push(0, mo); d.rect(274, 96, 32, 84, { tone: 0.8, line: 0.9 }); d.rect(272, 178, 36, 4, { fill: 'ink', line: 0 }); d.pop();
+    G.out(d, [[268, 40, 2], [328, 40, 2], [328, 128, 6], [272, 133, 5]], { tone: 0.55, line: 1 }); d.rect(328, 56, 4, 50, { fill: 'ink', line: 0 }); for (i = 0; i < 6; i++) d.line(284, 84 + i * 7, 318, 84 + i * 7, { line: 0.5 });
     G.shot(d, s, 258, 0, 10, C);
-    d.poly([[78, 44], [OX - 40 * S, OY - 16 * S]], { stroke: 'ink', line: 0.6, dash: [4, 4], open: true }); d.poly([[445, 46], [OX + 370 * S, OY - 16 * S]], { stroke: 'ink', line: 0.6, dash: [4, 4], open: true });
+    d.poly([[90, 44], [OX - 40 * S, OY - 16 * S]], { stroke: 'ink', line: 0.6, dash: [4, 4], open: true }); d.poly([[440, 44], [OX + 370 * S, OY - 16 * S]], { stroke: 'ink', line: 0.6, dash: [4, 4], open: true });
     d.text('THE ACTION \u00b7 ENLARGED 1.8 TIMES', OX + 250 * S, OY - 16 * S, 9);
     G.block(d, OX, OY, S, function () {
       /* body shell, open underneath for the magazine and the sear */

@@ -12,8 +12,8 @@ G.make({
   draw: function (d, s, rl) {
     var i, m = mv(s), xb = m.xb, n = rl > 0.55 ? 8 : s.mag, gas = s.f >= 0.85 && s.f < 1.6, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : s.ph === 'click' || s.ph === 'empty' ? 1 : 1;
     /* ---- whole rifle ---- */
-    G.out(d, [[300, 4, 3], [612, 0, 2], [640, 20], [790, 20, 6], [830, 10, 12], [1094, 24, 4], [1100, 90, 30], [1094, 140, 3], [1072, 140, 3], [860, 70, 30], [810, 78, 12], [790, 52, 6], [640, 50, 4], [300, 34, 3]], { tone: 0.55, line: 1 });
-    d.rect(40, 0, 262, 12, { tone: 0.6, line: 0.8 }); d.rect(0, 2, 60, 10, { tone: 0.7, line: 0.9 }); d.rect(26, 13, 110, 11, { tone: 0.8, line: 0.8 }); d.rect(30, -12, 8, 14, { fill: 'ink', line: 0 }); d.rect(640, 4, 150, 16, { tone: 0.82, line: 1 }); d.rect(760, -6, 22, 10, { fill: 'ink', line: 0 });
+    G.out(d, [[404, 4, 3], [612, 0, 2], [640, 20], [790, 20, 6], [830, 10, 12], [1094, 24, 4], [1100, 90, 30], [1094, 140, 3], [1072, 140, 3], [860, 70, 30], [810, 78, 12], [790, 52, 6], [640, 50, 4], [404, 36, 3]], { tone: 0.55, line: 1 });
+    d.rect(40, 0, 366, 12, { tone: 0.6, line: 0.8 }); /* front handguard, wood over the barrel from the gas cylinder back to the lower band */ G.out(d, [[138, -4, 3], [400, -5, 2], [400, 13, 2], [138, 13, 2]], { tone: 0.55, line: 1 }); d.rect(398, -7, 9, 45, { fill: 'ink', line: 0 }); d.rect(132, -5, 7, 20, { fill: 'ink', line: 0 }); d.rect(0, 2, 60, 10, { tone: 0.7, line: 0.9 }); d.rect(26, 13, 110, 11, { tone: 0.8, line: 0.8 }); d.rect(30, -12, 8, 14, { fill: 'ink', line: 0 }); d.rect(640, 4, 150, 16, { tone: 0.82, line: 1 }); d.rect(760, -6, 22, 10, { fill: 'ink', line: 0 });
     d.rect(136 + xb, 16, 520, 4.5, { fill: gas ? 'red' : 'ink', line: 0 }); d.rect(652 + xb, 4, 16, 9, { fill: 'ink', line: 0 });
     G.out(d, [[700, 50, 2], [768, 50, 3], [770, 60, 6], [758, 72, 6], [712, 72, 6], [700, 60, 4]], { stroke: 'ink', line: 2.4 });
     G.shot(d, s, 600, 0, 7, C);
