@@ -12,12 +12,13 @@ G.make({
   draw: function (d, s, rl) {
     var i, m = mv(s), xb = m.xb, n = rl > 0.55 ? 8 : s.mag, gas = s.f >= 0.85 && s.f < 1.6, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : s.ph === 'click' || s.ph === 'empty' ? 1 : 1;
     /* ---- whole rifle ---- */
-    G.out(d, [[404, 4, 3], [612, 0, 2], [640, 20], [790, 20, 6], [830, 10, 12], [1094, 24, 4], [1100, 90, 30], [1094, 140, 3], [1072, 140, 3], [860, 70, 30], [810, 78, 12], [790, 52, 6], [640, 50, 4], [404, 36, 3]], { tone: 0.55, line: 1 });
-    d.rect(40, 0, 366, 12, { tone: 0.6, line: 0.8 }); /* front handguard, wood over the barrel from the gas cylinder back to the lower band */ G.out(d, [[138, -4, 3], [400, -5, 2], [400, 13, 2], [138, 13, 2]], { tone: 0.55, line: 1 }); d.rect(398, -7, 9, 45, { fill: 'ink', line: 0 }); d.rect(132, -5, 7, 20, { fill: 'ink', line: 0 }); d.rect(0, 2, 60, 10, { tone: 0.7, line: 0.9 }); d.rect(26, 13, 110, 11, { tone: 0.8, line: 0.8 }); d.rect(30, -12, 8, 14, { fill: 'ink', line: 0 }); d.rect(640, 4, 150, 16, { tone: 0.82, line: 1 }); d.rect(760, -6, 22, 10, { fill: 'ink', line: 0 });
+    /* profile set out against a photo: bore line y 7 */
+    G.out(d, [[346, -6, 3], [612, -8, 2], [640, 14], [790, 14, 6], [830, 36, 16], [1094, 52, 4], [1100, 110, 20], [1092, 166, 4], [1072, 168, 4], [860, 118, 30], [810, 100, 12], [790, 76, 6], [640, 68, 4], [346, 38, 3]], { tone: 0.55, line: 1 });
+    d.rect(40, 0, 310, 14, { tone: 0.6, line: 0.8 }); /* front handguard, wood over the barrel from the gas cylinder back to the lower band */ G.out(d, [[149, -8, 3], [334, -8, 2], [334, 37, 3], [149, 34, 3]], { tone: 0.55, line: 1 }); d.rect(334, -9, 12, 50, { fill: 'ink', line: 0 }); d.rect(143, -9, 7, 44, { fill: 'ink', line: 0 }); d.rect(0, 2, 60, 10, { tone: 0.7, line: 0.9 }); d.rect(12, 14, 134, 20, { tone: 0.8, line: 0.8 }); d.rect(22, -22, 14, 24, { fill: 'ink', line: 0 }); d.rect(612, -8, 180, 24, { tone: 0.82, line: 1 }); d.rect(722, -22, 28, 16, { fill: 'ink', line: 0 });
     d.rect(136 + xb, 16, 520, 4.5, { fill: gas ? 'red' : 'ink', line: 0 }); d.rect(652 + xb, 4, 16, 9, { fill: 'ink', line: 0 });
-    G.out(d, [[700, 50, 2], [768, 50, 3], [770, 60, 6], [758, 72, 6], [712, 72, 6], [700, 60, 4]], { stroke: 'ink', line: 2.4 });
+    G.out(d, [[722, 72, 2], [786, 76, 3], [788, 86, 6], [776, 96, 6], [734, 94, 6], [722, 84, 4]], { stroke: 'ink', line: 2.4 });
     G.shot(d, s, 600, 0, 7, C);
-    d.poly([[640, 58], [OX - 60 * S, OY - 38 * S], [OX + 250 * S, OY - 38 * S], [800, 82]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
+    d.poly([[640, 72], [OX - 60 * S, OY - 38 * S], [OX + 250 * S, OY - 38 * S], [800, 104]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.4 TIMES', OX - 58 * S, OY - 22 * S - 10, 11);
     G.block(d, OX, OY, S, function () {
       d.rect(-58, 4, 78, 20, { tone: 0.7, line: 0.4 }); d.shape(function (c) { c.moveTo(-58, 10); c.lineTo(-44, 10); c.lineTo(-34, 8); c.lineTo(20, 8); c.lineTo(20, 20); c.lineTo(-34, 20); c.lineTo(-44, 18); c.lineTo(-58, 18); c.closePath(); }, { tone: 0.04, fill: 'paper', line: 0 });
@@ -42,7 +43,7 @@ G.make({
     });
   },
   labels: [
-    { x: 80, y: 18, zoom: 1.4, title: 'Gas cylinder', text: 'A small hole under the barrel, close to the muzzle. As the bullet passes it, gas at high pressure rushes through and shoves a piston back. The piston is the front end of the operating rod.' },
+    { x: 80, y: 24, zoom: 1.4, title: 'Gas cylinder', text: 'A small hole under the barrel, close to the muzzle. As the bullet passes it, gas at high pressure rushes through and shoves a piston back. The piston is the front end of the operating rod.' },
     { at: function (s) { return A(125 + mv(s).xb, 16); }, zoom: 2, title: 'Operating rod', text: 'One long piece of steel from the gas cylinder to the bolt, shown red while gas is driving it. A slot in its handle catches a lug on the bolt, first turning the bolt to unlock it and then carrying it back.' },
     { at: function (s) { return A(24 + mv(s).xb, 5); }, zoom: 2.4, title: 'Rotating bolt', text: 'Two lugs at the front, shown red, turn into recesses in the receiver to lock. The same idea as a bolt-action rifle, with the gas doing the turning.' },
     { at: function () { return A(104, 58); }, zoom: 2, title: 'En bloc clip', text: 'Eight rounds held in a springy steel clip. The whole clip goes into the rifle from the top and stays there. When the eighth round has fired, the clip is thrown out and the bolt stays open for the next one.', stats: [['Rounds', '8'], ['Cartridge', '.30-06 Springfield']] },

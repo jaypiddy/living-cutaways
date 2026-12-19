@@ -12,14 +12,15 @@ G.make({
   draw: function (d, s, rl) {
     var i, m = mv(s), xb = m.xb, n = rl > 0.5 ? 30 : s.mag, gas = s.f >= 0.6 && s.f < 1.5, mo = Math.sin(Math.min(1, rl) * Math.PI) * 60, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : 1;
     /* ---- whole rifle ---- */
-    G.out(d, [[606, 2], [640, 6, 8], [874, 14, 4], [880, 60, 20], [874, 92, 3], [850, 92, 3], [650, 44, 10], [606, 42]], { tone: 0.55, line: 1 });
-    G.out(d, [[190, -8, 3], [322, -10, 3], [326, 6], [190, 6]], { tone: 0.55, line: 0.9 }); G.out(d, [[200, 14, 2], [326, 14], [326, 30, 4], [206, 28, 4]], { tone: 0.55, line: 0.9 });
-    d.rect(0, 8, 330, 10, { tone: 0.7, line: 0.9 }); d.rect(130, -6, 196, 7, { tone: 0.75, line: 0.7 }); d.rect(126, -8, 16, 28, { fill: 'ink', line: 0 }); d.poly([[26, 8], [40, 8], [38, -22], [30, -22]], { fill: 'ink', line: 0 }); d.rect(318, -16, 20, 8, { fill: 'ink', line: 0 });
-    d.rect(326, -10, 282, 54, { tone: 0.8, line: 1.1 }); d.rr(336, -14, 262, 10, 5, { tone: 0.6, line: 0.8 }); d.rect(452 + xb, 6, 22, 7, { fill: 'ink', line: 0 });
-    G.out(d, [[528, 44, 2], [560, 44, 2], [582, 122, 5], [556, 128, 5]], { tone: 0.55, line: 1 }); G.out(d, [[478, 44, 2], [526, 44, 3], [526, 58, 6], [486, 60, 6]], { stroke: 'ink', line: 2.2 });
-    d.push(mo * -0.2, mo); d.shape(function (c) { c.moveTo(408, 44); c.lineTo(456, 44); c.quadraticCurveTo(446, 110, 400, 170); c.lineTo(362, 150); c.quadraticCurveTo(400, 104, 408, 44); c.closePath(); }, { tone: 0.72, line: 1 }); d.pop();
-    G.shot(d, s, 326, 0, 13, C);
-    d.poly([[326, 52], [OX - 70 * S, OY - 40 * S], [OX + 232 * S, OY - 40 * S], [608, 52]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
+    /* profile set out against a photo: bore line y 13 */
+    G.out(d, [[636, 10], [656, 14, 3], [881, 42, 4], [868, 148, 6], [850, 150, 4], [652, 60, 6], [636, 46]], { tone: 0.55, line: 1 }); d.rect(636, 6, 18, 44, { tone: 0.4, line: 0.8 });
+    G.out(d, [[213, -28, 5], [325, -28, 4], [327, -5], [213, -5]], { tone: 0.55, line: 0.9 }); G.out(d, [[200, 6, 2], [369, 4], [369, 46, 6], [206, 40, 6]], { tone: 0.55, line: 0.9 });
+    d.rect(0, 6, 372, 14, { tone: 0.7, line: 0.9 }); d.rect(126, -15, 90, 9, { tone: 0.75, line: 0.7 }); d.rect(102, -17, 40, 38, { tone: 0.3, line: 0.8 }); d.poly([[11, 6], [40, 6], [37, -36], [20, -36]], { fill: 'ink', line: 0 }); d.rect(0, 4, 12, 18, { fill: 'ink', line: 0 }); d.rect(327, -32, 68, 14, { tone: 0.3, line: 0.8 });
+    d.rect(369, -6, 267, 51, { tone: 0.8, line: 1.1 }); d.rr(376, -21, 262, 17, 7, { tone: 0.6, line: 0.8 }); d.rect(486 + xb, 2, 24, 8, { fill: 'ink', line: 0 }); d.rr(376, 14, 78, 16, 3, { tone: 0.6, line: 0.5 });
+    G.out(d, [[561, 45, 2], [623, 45, 2], [638, 152, 7], [596, 158, 7]], { tone: 0.55, line: 1 }); d.poly([[485, 45], [490, 78], [500, 84], [560, 84], [563, 46]], { stroke: 'ink', line: 2.2, open: true }); d.poly([[536, 46], [532, 70]], { stroke: 'ink', line: 2.6, open: true });
+    d.push(mo * -0.2, mo); d.shape(function (c) { c.moveTo(421, 45); c.lineTo(483, 45); c.quadraticCurveTo(476, 130, 372, 217); c.lineTo(340, 174); c.quadraticCurveTo(410, 120, 421, 45); c.closePath(); }, { tone: 0.72, line: 1 }); d.pop();
+    G.shot(d, s, 400, 0, 13, C);
+    d.poly([[369, 52], [OX - 70 * S, OY - 40 * S], [OX + 232 * S, OY - 40 * S], [636, 52]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.4 TIMES', OX - 68 * S, OY - 24 * S - 12, 9);
     G.block(d, OX, OY, S, function () {
       /* barrel, chamber, gas port and gas tube */

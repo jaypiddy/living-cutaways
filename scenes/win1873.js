@@ -13,11 +13,12 @@ G.make({
     var i, b = s.b, la = b * 0.85, xb = b * TR, th = Math.acos(L.clamp((2 * LK - xb) / (2 * LK), -1, 1)), cu = up(s), cy = L.lerp(36, 12, cu);
     var hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.2) : s.ph === 'open' ? Math.min(1, b * 2.5) : s.ph === 'pull' || s.ph === 'idle' || s.ph === 'close' || s.ph === 'reset' ? 1 : 0;
     /* ---- whole rifle ---- */
-    G.out(d, [[760, 2], [800, 8, 10], [1088, 28, 4], [1092, 90, 30], [1086, 150, 3], [1066, 150, 3], [806, 62, 20], [760, 54]], { tone: 0.55, line: 1 });
-    G.out(d, [[380, 14], [610, 12], [610, 46], [384, 44, 6]], { tone: 0.55, line: 1 });
+    /* profile set out against a photo: the butt drops well below the line of the barrel */
+    G.out(d, [[760, 4], [790, 14, 10], [872, 48, 40], [1080, 82, 4], [1090, 182, 8], [1072, 184, 4], [836, 88, 16], [800, 60, 8], [760, 56]], { tone: 0.55, line: 1 });
+    G.out(d, [[340, 12], [610, 10], [610, 46], [344, 42, 6]], { tone: 0.55, line: 1 }); d.rect(334, 8, 8, 36, { fill: 'ink', line: 0 });
     d.rect(0, 0, 612, 20, { tone: 0.7, line: 1 }); d.rr(16, 23, 596, 13, 5, { tone: 0.5, line: 0.9 }); d.rect(8, -8, 8, 8, { fill: 'ink', line: 0 }).rect(540, -10, 22, 10, { fill: 'ink', line: 0 });
     d.rect(610, -4, 152, 58, { tone: 0.8, line: 1.1 }); d.rect(628, 2, 50, 44, { tone: 0.45, line: 0.6 });
-    d.push(680, 54, la); G.out(d, [[-10, -3], [84, -3, 3], [150, 6, 12], [152, 34, 12], [100, 40, 12], [84, 12, 8], [-10, 6]], { tone: 0.3, line: 1 }); G.out(d, [[92, 8, 5], [142, 12, 8], [143, 28, 8], [104, 32, 8]], { fill: 'paper', stroke: 'ink', line: 0.8 }); d.pop();
+    d.push(680, 54, la); G.out(d, [[-10, -3], [84, -3, 3], [150, 8, 12], [156, 56, 14], [106, 64, 14], [82, 14, 8], [-10, 6]], { tone: 0.3, line: 1 }); G.out(d, [[94, 12, 5], [143, 17, 8], [146, 50, 10], [111, 56, 10]], { fill: 'paper', stroke: 'ink', line: 0.8 }); d.pop();
     d.push(752, 0, -0.7 * hm); d.poly([[-6, 4], [-4, -14], [8, -22], [12, -18], [4, -10], [6, 4]], { fill: 'ink', line: 0 }); d.pop();
     G.shot(d, s, 600, 0, 10, C);
     d.poly([[610, 60], [OX - 130 * S, OY - 34 * S], [OX + 172 * S, OY - 34 * S], [762, 60]], { stroke: 'ink', line: 0.6, dash: [4, 4] });

@@ -11,14 +11,15 @@ G.make({
   draw: function (d, s, rl) {
     var i, xb = s.b * TR, mo = Math.sin(Math.min(1, rl) * Math.PI) * 70, drum = s.shots * (L.TAU / 25) + (s.ph === 'close' ? (1 - s.b) * 0.25 : 0);
     /* ---- whole gun ---- */
-    G.out(d, [[600, 4], [640, 2, 8], [854, 22, 4], [860, 70, 20], [854, 112, 3], [834, 112, 3], [660, 52, 14], [600, 48]], { tone: 0.55, line: 1 });
+    /* profile set out against a photo: bore line y 7 */
+    G.out(d, [[600, 32], [640, 40, 6], [860, 78, 4], [856, 190, 6], [840, 196, 4], [660, 56, 10], [600, 44]], { tone: 0.55, line: 1 });
     d.rect(0, 0, 46, 14, { tone: 0.8, line: 0.8 }); d.rect(44, 1.5, 230, 11, { tone: 0.7, line: 0.9 }); for (i = 0; i < 14; i++) d.rect(150 + i * 8.6, -1.5, 3, 17, { fill: 'ink', line: 0 }); d.rect(20, -10, 6, 10, { fill: 'ink', line: 0 });
-    d.rect(274, -8, 328, 46, { tone: 0.82, line: 1.1 }); d.circ(420 + xb * 0.9, -12, 7, { tone: 0.9, line: 0.8 }); d.rect(566, -20, 20, 12, { fill: 'ink', line: 0 });
-    G.out(d, [[196, 16, 3], [236, 16, 3], [242, 30, 4], [236, 104, 8], [204, 104, 8], [198, 30, 4]], { tone: 0.55, line: 1 }); G.out(d, [[540, 38, 2], [572, 38, 2], [596, 116, 5], [568, 122, 5]], { tone: 0.55, line: 1 });
-    G.out(d, [[486, 38, 2], [538, 38, 3], [538, 52, 6], [494, 54, 6]], { stroke: 'ink', line: 2.2 });
-    d.push(0, mo); d.circ(404, 72, 62, { tone: 0.7, line: 1.1 }); d.circ(404, 72, 50, { line: 0.6 }); d.spokes(404, 72, 12, 50, 6, drum, { line: 0.7 }); d.circ(404, 72, 10, { fill: 'ink', line: 0 }); d.pop();
+    d.rect(274, -5, 352, 44, { tone: 0.82, line: 1.1 }); d.circ(372 + xb * 0.9, -12, 7, { tone: 0.9, line: 0.8 }); d.rect(548, -22, 48, 17, { fill: 'ink', line: 0 });
+    d.rect(150, 14, 126, 6, { fill: 'ink', line: 0 }); G.out(d, [[117, 32, 3], [269, 32, 3], [262, 56, 6], [242, 70, 8], [234, 150, 10], [196, 158, 10]], { tone: 0.55, line: 1 }); G.out(d, [[436, 39, 2], [502, 39, 2], [520, 150, 8], [484, 162, 8], [462, 92, 6]], { tone: 0.55, line: 1 });
+        d.push(0, mo); d.circ(347, 92, 62, { tone: 0.7, line: 1.1 }); d.circ(347, 92, 50, { line: 0.6 }); d.spokes(347, 92, 12, 50, 6, drum, { line: 0.7 }); d.circ(347, 92, 10, { fill: 'ink', line: 0 }); d.pop();
+    d.poly([[372, 39], [374, 68], [382, 76], [428, 76], [436, 60]], { stroke: 'ink', line: 2.2, open: true }); d.poly([[412, 40], [409, 62]], { stroke: 'ink', line: 2.6, open: true });
     G.shot(d, s, 268, 0, 7, C);
-    d.poly([[274, 46], [OX - 50 * S, OY - 40 * S], [OX + 250 * S, OY - 40 * S], [602, 52]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
+    d.poly([[274, 46], [OX - 50 * S, OY - 40 * S], [OX + 250 * S, OY - 40 * S], [626, 46]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.4 TIMES', OX - 48 * S, OY - 24 * S - 12, 9);
     G.block(d, OX, OY, S, function () {
       d.rect(-48, 6, 68, 24, { tone: 0.7, line: 0.4 }); for (i = 0; i < 4; i++) d.rect(-46 + i * 9, 3, 3, 30, { fill: 'ink', line: 0 }); d.rect(-48, 12.3, 44, 11.4, { tone: 0.04, fill: 'paper', line: 0 }); d.rect(-4, 11.7, 24, 12.6, { tone: 0.04, fill: 'paper', line: 0.15 });
@@ -46,7 +47,7 @@ G.make({
     { at: function (s) { return A(81 + s.b * TR, 30); }, zoom: 2.4, title: 'Blish lock', text: 'A bronze wedge set at an angle through the bolt, shown red. The inventor believed it gripped under pressure and delayed the opening. Later wartime models left it out and worked without it.' },
     { at: function () { return A(128, 38); }, zoom: 2.2, title: 'Sear', text: 'The hook that holds the bolt back when the gun is ready. This is the open-bolt system: the chamber stays empty and cool between bursts, and the trigger simply drops the hook out of the way.' },
     { at: function (s) { return A(190, 12); }, zoom: 2, title: 'Recoil spring', text: 'Compressed as the bolt is blown back, it throws the bolt forward again. If the trigger is still held, nothing catches the bolt and the cycle repeats, ten or twelve times a second.', stats: [['Rate of fire', '600 to 725 a minute']] },
-    { x: 404, y: 72, zoom: 1.3, title: 'Drum magazine', text: 'Fifty rounds in a spiral, driven round by a clockwork spring wound with a key. Heavy, noisy and slow to load, it was later dropped in favour of plain box magazines of twenty or thirty.', stats: [['Rounds', '50'], ['Cartridge', '.45 ACP']] },
+    { x: 347, y: 92, zoom: 1.3, title: 'Drum magazine', text: 'Fifty rounds in a spiral, driven round by a clockwork spring wound with a key. Heavy, noisy and slow to load, it was later dropped in favour of plain box magazines of twenty or thirty.', stats: [['Rounds', '50'], ['Cartridge', '.45 ACP']] },
     { x: 210, y: 7, zoom: 1.4, title: 'Finned barrel', text: 'Cooling fins are cut around the barrel, and a slotted compensator at the muzzle vents gas upward to push against the climb of the gun in a burst.', stats: [['Length', '267 mm']] }
   ]
 });

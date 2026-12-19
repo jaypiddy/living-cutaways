@@ -12,13 +12,14 @@ G.make({
   draw: function (d, s, rl) {
     var i, m = mv(s), xb = m.xb, ck = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? m.lift : s.ph === 'click' ? 0 : s.spent ? 0 : 1, n = rl > 0.6 ? 5 : s.mag;
     /* ---- whole rifle ---- */
-    G.out(d, [[150, 4, 2], [725, 0, 2], [735, 18], [935, 18, 6], [975, 6, 12], [1244, 20, 4], [1250, 90, 30], [1244, 142, 3], [1222, 142, 3], [985, 74, 30], [940, 82, 10], [925, 56, 6], [770, 50, 4], [150, 30, 3]], { tone: 0.55, line: 1 });
+    /* profile set out against a photo: deeper through the action, butt dropped below the line of the barrel */
+    G.out(d, [[150, 3, 2], [725, -2, 2], [735, 16], [935, 16, 6], [975, 26, 14], [1244, 60, 4], [1250, 120, 20], [1240, 180, 4], [1220, 182, 4], [1000, 104, 30], [950, 92, 10], [930, 70, 6], [770, 60, 4], [150, 36, 3]], { tone: 0.55, line: 1 });
     d.rect(0, 5, 152, 11, { tone: 0.7, line: 0.9 }); d.rect(8, -4, 6, 9, { fill: 'ink', line: 0 }); d.rect(735, 2, 202, 17, { tone: 0.82, line: 1 }); d.rect(620, -8, 60, 8, { fill: 'ink', line: 0 });
     d.rect(120, 2, 14, 30, { fill: 'ink', line: 0 }).rect(430, 0, 12, 34, { fill: 'ink', line: 0 });
-    G.out(d, [[850, 50, 2], [925, 50, 3], [928, 62, 6], [915, 74, 6], [862, 74, 6], [850, 62, 4]], { stroke: 'ink', line: 2.4 });
+    G.out(d, [[858, 62, 2], [928, 68, 3], [930, 82, 6], [916, 96, 6], [872, 94, 6], [858, 80, 4]], { stroke: 'ink', line: 2.4 });
     d.rect(790 + xb, 6, 130, 10, { tone: 0.3, line: 0.7 }); d.line(912 + xb, 11, 912 + xb, 23 - m.lift * 30, { line: 4 }); d.circ(912 + xb, 23 - m.lift * 30, 9, { tone: 0.9, line: 0.9 });
     G.shot(d, s, 730, 0, 10.5, C);
-    d.poly([[735, 60], [OX - 78 * S, OY - 36 * S], [OX + 268 * S, OY - 36 * S], [940, 86]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
+    d.poly([[735, 66], [OX - 78 * S, OY - 36 * S], [OX + 268 * S, OY - 36 * S], [940, 100]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.6 TIMES', OX - 76 * S, OY - 20 * S - 10, 12);
     /* ---- the action ---- */
     G.block(d, OX, OY, S, function () {

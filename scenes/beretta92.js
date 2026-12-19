@@ -10,21 +10,21 @@ G.make({
     var i, dx = s.b * TR, bx = Math.min(dx, 7), drop = L.clamp((dx - 4) / 3, 0, 1) * 3.2, mo = Math.sin(Math.min(1, rl) * Math.PI) * 84;
     var da = s.shots === 0 && s.ph === 'pull', hm = da ? s.p * 0.8 : s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 4) : s.shots === 0 || s.ph === 'click' ? 0 : 1;
     d.shape(function (c) {
-      G.rp(c, [[24, 22], [196, 22], [204, 25, 2], [213, 29, 1.5], [211, 34, 1.5], [197, 40, 6], [195, 54, 8], [203, 96, 40], [213, 126, 4], [208, 133, 2], [152, 133, 2], [129, 62, 3], [125, 68, 3], [86, 68, 4], [82, 62, 2], [84, 38, 2], [80, 33.5, 1], [26, 33.5, 2], [24, 31]]);
-      G.rp(c, [[89, 38, 3], [124, 38, 2], [126, 54, 4], [122, 62, 3], [92, 62, 4], [89, 56, 3]]);
+      G.rp(c, [[10, 22], [196, 22], [204, 25, 2], [217, 31, 1.5], [215, 37, 1.5], [200, 42, 6], [198, 56, 8], [206, 96, 40], [217, 126, 4], [212, 134, 2], [161, 134, 2], [141, 84, 12], [134, 70, 5], [126, 77, 6], [104, 77, 10], [95, 64, 8], [94, 42, 2], [88, 38, 1], [12, 38, 2], [10, 34]]);
+      G.rp(c, [[99, 43, 3], [127, 43, 2], [128.5, 60, 4], [124, 73, 6], [106, 73, 8], [99, 62, 6]]);
     }, { tone: 0.6, line: 0.6, rule: 'evenodd' });
-    d.poly([[118, 24], [152, 24], [181.5, 133], [147.5, 133]], { tone: 0.12, fill: 'paper', line: 0.3 });
+    d.poly([[134, 24], [168, 24], [197.5, 133], [163.5, 133]], { tone: 0.12, fill: 'paper', line: 0.3 });
     d.push(mo * AX, mo);
-    d.poly([[119, 27], [151, 27], [179, 131], [147, 131]], { tone: 0.2, line: 0.5 }); d.rect(144, 131, 40, 3.6, { fill: 'ink', line: 0 });
-    var n = rl > 0.5 ? 15 : s.mag, fy = 32.6 + n * P, hx = 150 + (fy - 27) * AX;
-    G.zig(d, hx - 15, fy + 4, 148 + 101 * AX - 14, 128, 7, 11); d.rect(hx - 30, fy, 30, 2.4, { fill: 'red', line: 0 });
-    for (i = n - 1; i >= 0; i--) if ((n - 1 - i) % 2 === 0) G.cart(d, 149.5 + (33 + i * P - 27) * AX, 33 + i * P, 0.12, C);
+    d.poly([[135, 27], [167, 27], [195, 131], [163, 131]], { tone: 0.2, line: 0.5 }); d.rect(160, 131, 40, 3.6, { fill: 'ink', line: 0 });
+    var n = rl > 0.5 ? 15 : s.mag, fy = 32.6 + n * P, hx = 166 + (fy - 27) * AX;
+    G.zig(d, hx - 15, fy + 4, 164 + 101 * AX - 14, 128, 7, 11); d.rect(hx - 30, fy, 30, 2.4, { fill: 'red', line: 0 });
+    for (i = n - 1; i >= 0; i--) if ((n - 1 - i) % 2 === 0) G.cart(d, 165.5 + (33 + i * P - 27) * AX, 33 + i * P, 0.12, C);
     d.pop();
     /* double-action trigger, the bar to the hammer, and the hammer */
-    d.push(112, 36, -s.p * 0.3); d.shape(function (c) { G.rp(c, [[-3, -6], [3, -6], [3.4, 4, 2], [5, 13, 5], [1.5, 22, 1.2], [-2, 21, 1.2], [-1, 12, 5], [-3.4, 4, 2]]); }, { tone: 0.9, line: 0.45 }); d.pop();
-    d.rect(114 + s.p * 4, 29, 70, 1.8, { fill: 'ink', line: 0 }).rect(182 + s.p * 4, 26.5, 3, 4.5, { fill: 'ink', line: 0 }); d.circ(112, 36, 1.3, { fill: 'paper', stroke: 'ink', line: 0.35 });
+    d.push(116, 41, -s.p * 0.3); d.shape(function (c) { G.rp(c, [[-3, -6], [3, -6], [3.4, 4, 2], [5, 13, 5], [1.5, 22, 1.2], [-2, 21, 1.2], [-1, 12, 5], [-3.4, 4, 2]]); }, { tone: 0.9, line: 0.45 }); d.pop();
+    d.rect(117 + s.p * 4, 33, 67, 1.8, { fill: 'ink', line: 0 }).rect(182 + s.p * 4, 28.5, 3, 6.5, { fill: 'ink', line: 0 }); d.circ(116, 41, 1.3, { fill: 'paper', stroke: 'ink', line: 0.35 });
     d.push(191, 31, -1.0 * hm); d.shape(function (c) { G.rp(c, [[-4, 5, 2], [-4.5, -8, 1], [-7, -18, 3], [0, -23, 3], [6, -18, 3], [4, -8, 2], [5, 5, 2]]); }, { tone: 0.92, line: 0.45 }); d.circ(-0.5, -17, 2.2, { fill: 'paper', stroke: 'ink', line: 0.3 }); d.pop();
-    d.circ(191, 31, 1.3, { fill: 'paper', stroke: 'ink', line: 0.35 }); G.zig(d, 190.5, 60, 199, 122, 14, 2.2);
+    d.circ(191, 31, 1.3, { fill: 'paper', stroke: 'ink', line: 0.35 }); G.zig(d, 197, 62, 207, 124, 14, 2.2);
     /* recoil spring */
     d.rect(8 + dx, 23.4, 84 - dx, 1.2, { fill: 'ink', line: 0 }); G.zig(d, 9 + dx, 24, 91, 24, 24, 2.4);
     /* barrel, straight-line travel, with the locking wedge underneath */
@@ -46,7 +46,7 @@ G.make({
     d.rect(5, -3, 4, 3, { fill: 'ink', line: 0 }).rect(178, -3.5, 8, 3.5, { fill: 'ink', line: 0 }); d.rect(122, 3.2, 6, 1.5, { fill: 'ink', line: 0 });
     if (s.spent && dx >= 7) G.cart(d, 125.5, 10, 0, C, false); if (s.live) G.cart(d, 125.5, 10, 0, C);
     d.pop();
-    if (s.feed) { var f = L.ease(L.clamp(1 - dx / 34, 0, 1)); G.cart(d, L.lerp(151.2, 125.5, f), L.lerp(33, 10, f * f), 0.12 * (1 - f) + 0.3 * Math.sin(f * Math.PI), C); }
+    if (s.feed) { var f = L.ease(L.clamp(1 - dx / 34, 0, 1)); G.cart(d, L.lerp(167.2, 125.5, f), L.lerp(33, 10, f * f), 0.12 * (1 - f) + 0.3 * Math.sin(f * Math.PI), C); }
     G.shot(d, s, 1, 1, 10, C, 1);
   },
   labels: [
@@ -54,8 +54,8 @@ G.make({
     { at: function (s) { return [105 + Math.min(s.b * TR, 7), 21.5]; }, zoom: 3.5, title: 'Locking block', text: 'A wedge under the chamber, shown red while it is locked. Its two wings sit in slots in the slide. After a few millimetres of travel a pin knocks it down and the slide is free. The barrel only ever moves in a straight line.' },
     { at: function (s) { return [160 + s.b * TR, 4]; }, zoom: 2, title: 'Slide', text: 'A short bridge at the muzzle, two side rails, and a solid block behind the breech that carries the firing pin and extractor.' },
     { x: 195, y: 14, zoom: 2.5, title: 'Hammer', text: 'Double action for the first shot: a long pull cocks the hammer and then drops it. After that the slide leaves it cocked, and the pull is short and light.' },
-    { x: 150, y: 30, zoom: 2.5, title: 'Trigger bar', text: 'A strip along the side of the frame links the trigger to the hammer. Watch the first shot of each magazine: the bar draws the hammer back before letting it go.' },
-    { at: function () { return [163, 96]; }, zoom: 2, title: 'Magazine', text: 'Fifteen rounds in two staggered columns. The slice shows the nearer column, so you see every second round.', stats: [['Rounds', '15']] }
+    { x: 150, y: 34, zoom: 2.5, title: 'Trigger bar', text: 'A strip along the side of the frame links the trigger to the hammer. Watch the first shot of each magazine: the bar draws the hammer back before letting it go.' },
+    { at: function () { return [179, 96]; }, zoom: 2, title: 'Magazine', text: 'Fifteen rounds in two staggered columns. The slice shows the nearer column, so you see every second round.', stats: [['Rounds', '15']] }
   ]
 });
 })();
