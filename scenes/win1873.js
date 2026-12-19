@@ -8,7 +8,7 @@ G.make({
   view: 'WHOLE RIFLE \u00b7 MUZZLE \u2190', cycleLabel: 'Work the lever', times: { open: 0.6, close: 0.6, reload: 2 }, words: { open: 'LEVER DOWN \u00b7 CASE OUT', close: 'LEVER UP \u00b7 NEXT ROUND IN' },
   blurb: 'The lever-action repeater sold as the gun that won the West. Fifteen rounds wait nose to tail in a tube under the barrel. One swing of the lever throws out the empty case, lifts the next round and cocks the hammer.',
   specs: [['Views', 'Whole rifle, action enlarged 2.6\u00d7'], ['Length', 'About 1,090 mm'], ['Barrel', '610 mm (24 in)'], ['Magazine', '15 rounds in a tube'], ['Cartridge', '.44-40 Winchester']],
-  bounds: { x: -60, y: -90, w: 1215, h: 660 }, port: function (s) { var p = A(24, -4); return [p[0], p[1], 60, -520, 7]; }, ejectAt: 0.8,
+  bounds: { x: -60, y: -90, w: 1215, h: 740 }, port: function (s) { var p = A(24, -4); return [p[0], p[1], 60, -520, 7]; }, ejectAt: 0.8,
   draw: function (d, s, rl) {
     var i, b = s.b, la = b * 0.85, xb = b * TR, th = Math.acos(L.clamp((2 * LK - xb) / (2 * LK), -1, 1)), cu = up(s), cy = L.lerp(36, 12, cu);
     var hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.2) : s.ph === 'open' ? Math.min(1, b * 2.5) : s.ph === 'pull' || s.ph === 'idle' || s.ph === 'close' || s.ph === 'reset' ? 1 : 0;
@@ -21,9 +21,9 @@ G.make({
     G.out(d, [[597, -3], [722, -3, 6], [742, 3, 10], [766, 19, 10], [786, 30, 3], [778, 69.6, 2], [705, 57, 4], [697, 53, 3], [597, 45]], { tone: 0.8, line: 1.1 }); d.rr(652, 6, 80, 38, 12, { tone: 0.45, line: 0.6 });
     /* lever: an arm under the receiver, a round guard for the trigger, then the long loop for the hand */
     d.push(680, 54, la);
-    G.out(d, [[-8, -3], [36, 0, 3], [40, 8, 2], [-8, 5]], { tone: 0.3, line: 1 });
-    d.shape(function (c) { c.arc(55, 22.4, 23, 0, L.TAU); c.moveTo(73, 22.4); c.arc(55, 22.4, 18, 0, L.TAU); }, { tone: 0.3, line: 1, rule: 'evenodd' });
-    d.shape(function (c) { G.rp(c, [[75, 15, 4], [155, 42, 6], [142, 68, 8], [127, 67.5, 6], [78, 47, 6], [73, 36, 4]]); G.rp(c, [[84, 24.5, 4], [147, 45.5, 5], [139, 61, 6], [129, 61, 5], [84, 41, 5]]); }, { tone: 0.3, line: 1, rule: 'evenodd' });
+    G.out(d, [[-8, -3], [36, 0, 3], [40, 8, 2], [-8, 5]], { tone: 0.45, line: 1 });
+    d.shape(function (c) { c.arc(55, 22.4, 23, 0, L.TAU); c.moveTo(73, 22.4); c.arc(55, 22.4, 18, 0, L.TAU); }, { tone: 0.45, line: 1, rule: 'evenodd' });
+    d.shape(function (c) { G.rp(c, [[75, 15, 4], [155, 42, 6], [142, 68, 8], [127, 67.5, 6], [78, 47, 6], [73, 36, 4]]); G.rp(c, [[84, 24.5, 4], [147, 45.5, 5], [139, 61, 6], [129, 61, 5], [84, 41, 5]]); }, { tone: 0.45, line: 1, rule: 'evenodd' });
     d.pop();
     d.shape(function (c) { c.moveTo(741, 55); c.quadraticCurveTo(749, 70, 744, 85); }, { stroke: 'ink', line: 3, cap: 'round' });
     d.push(745, 12, 0.6 * hm); d.poly([[-6, 4], [-5, -10], [2, -22], [9, -27], [12, -24], [5, -12], [6, 4]], { fill: 'ink', line: 0 }); d.pop();
@@ -47,10 +47,15 @@ G.make({
       if (s.ch && b <= 0) G.cart(d, 0, 12, 0, C); if (s.spent) G.cart(d, xb, 12, 0, C, false); if (s.live) G.cart(d, xb, 12, 0, C);
       G.shot(d, s, -8, -130, 12, C, 1, false);
       /* lever, hammer, trigger */
-      d.push(62, 50, la); d.shape(function (c) { G.rp(c, [[-6, -3], [40, -3, 2], [70, 8, 8], [112, 12, 10], [112, 34, 10], [70, 36, 10], [48, 10, 6], [-6, 5]]); G.rp(c, [[66, 14, 4], [104, 17, 6], [104, 29, 6], [74, 30, 6]]); }, { tone: 0.9, line: 0.35, rule: 'evenodd' }); d.line(20, 0, jx - 62 - (jx - 62) * 0, -6, { line: 0 }); d.pop();
+      /* same lever as the whole-rifle view: arm, round trigger guard, hand loop */
+      d.push(62, 50, la);
+      G.out(d, [[-8, -3], [36, 0, 3], [40, 8, 2], [-8, 5]], { tone: 0.45, line: 0.35 });
+      d.shape(function (c) { c.arc(55, 22.4, 23, 0, L.TAU); c.moveTo(73, 22.4); c.arc(55, 22.4, 18, 0, L.TAU); }, { tone: 0.45, line: 0.35, rule: 'evenodd' });
+      d.shape(function (c) { G.rp(c, [[75, 15, 4], [155, 42, 6], [142, 68, 8], [127, 67.5, 6], [78, 47, 6], [73, 36, 4]]); G.rp(c, [[84, 24.5, 4], [147, 45.5, 5], [139, 61, 6], [129, 61, 5], [84, 41, 5]]); }, { tone: 0.45, line: 0.35, rule: 'evenodd' });
+      d.pop();
       d.line(62 + Math.cos(la) * 30, 50 + Math.sin(la) * 30, jx, jy, { line: 1.4 });
-      d.push(134, 40, -0.8 * hm); d.shape(function (c) { G.rp(c, [[-5, 6, 2], [-6, -14, 2], [-4, -30, 1], [4, -36, 2], [12, -40, 2], [14, -35, 2], [6, -24, 3], [6, 6, 2]]); }, { fill: 'ink', line: 0 }); d.pop();
-      d.push(112, 52, -s.p * 0.25); d.poly([[-2, -3], [8, -5], [8, -2], [2, 1], [3, 14], [-1, 14]], { fill: 'ink', line: 0 }); d.pop();
+      d.push(134, 40, 0.6 * hm); d.shape(function (c) { G.rp(c, [[-5, 6, 2], [-6, -14, 2], [-4, -30, 1], [4, -36, 2], [12, -40, 2], [14, -35, 2], [6, -24, 3], [6, 6, 2]]); }, { fill: 'ink', line: 0 }); d.pop();
+      d.push(114, 52, -s.p * 0.25); d.shape(function (c) { G.rp(c, [[-3, -3, 1], [8, -5, 1], [8, -2, 1], [2, 1, 2], [4, 12, 5], [1, 27, 1], [-2, 26, 1], [0, 12, 5]]); }, { fill: 'ink', line: 0 }); d.pop();
     });
   },
   labels: [
