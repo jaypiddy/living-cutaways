@@ -13,7 +13,7 @@ L.scene({
   id: 'glock17', title: 'Glock 17', maker: 'Glock', model: '17', year: '1982',
   blurb: 'A pistol with a plastic frame, no hammer and no safety catch. Recoil from each shot throws the slide back, which clears the empty case and loads the next round. The cycle is shown about 40 times slower than life.',
   specs: [['View', 'Lengthways section'], ['Size', '204 \u00d7 139 \u00d7 32 mm'], ['Barrel', '114 mm'], ['Weight, empty', '625 g'], ['Magazine', '17 rounds, 9 \u00d7 19 mm']],
-  bounds: { x: -46, y: -36, w: 296, h: 200 }, lw: 0.35, thumbT: 1.9,
+  bounds: { x: -46, y: -36, w: 296, h: 200 }, lw: 0.35, fine: true, dot: 4.5, thumbT: 1.9,
   init: function () { return { ph: 'idle', pt: 0, p: 0, dx: 0, cocked: true, ch: true, spent: false, live: false, ej: false, fired: false, feed: false, mag: 17, out: false, me: 0, refill: false, demo: true, wait: 0.8, lt: 0, bul: -1, cases: [] }; },
   update: function (s, dt) {
     var i, c;

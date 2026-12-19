@@ -37,7 +37,8 @@ P.shape = function (build, o) {
   if (o.fill) { K.beginPath(); build(K); K.fillStyle = col(o.fill); if (o.alpha != null) K.globalAlpha = o.alpha; K.fill(o.rule || 'nonzero'); K.globalAlpha = 1; }
   var lw = o.line == null ? this.lw : o.line;
   if (lw > 0) {
-    K.beginPath(); build(K); K.lineWidth = Math.max(lw, 1.1 * this.px); K.strokeStyle = col(o.stroke || 'ink');
+    /* a line never drops below about a pixel; scenes marked fine keep thin lines thinner than thick ones when the drawing is small */
+    K.beginPath(); build(K); K.lineWidth = Math.max(lw, (this.fine ? 0.45 + 0.55 * Math.min(1, lw * this.z / 1.1) : 1.1) * this.px); K.strokeStyle = col(o.stroke || 'ink');
     K.lineJoin = 'round'; K.lineCap = o.cap || 'butt';
     if (o.dash) { K.setLineDash(o.dash); K.lineDashOffset = o.off || 0; }
     if (o.alpha != null) K.globalAlpha = o.alpha;
@@ -100,7 +101,7 @@ function render(def, st, T, K, W, H, cam, dprT, dprK, opt) {
   K.setTransform(dprK, 0, 0, dprK, 0, 0); K.clearRect(0, 0, W, H);
   T.translate(W / 2, H / 2); T.scale(cam.z, cam.z); T.translate(-cam.cx, -cam.cy);
   K.translate(W / 2, H / 2); K.scale(cam.z, cam.z); K.translate(-cam.cx, -cam.cy);
-  var d = new D(T, K, cam.z, dprK); d.lw = def.lw || 0.5;
+  var d = new D(T, K, cam.z, dprK); d.lw = def.lw || 0.5; d.fine = !!def.fine;
   def.draw(d, st);
   K.setTransform(dprK, 0, 0, dprK, 0, 0);
   var hits = [];
@@ -142,7 +143,7 @@ function buildGallery() {
     var def = LC.scenes[id], a = el('a', 'lc-card'); a.href = '#' + id;
     var top = el('div', 'lc-card-top'); top.appendChild(el('span', null, def.no)); top.appendChild(el('span', null, def.maker + ' · ' + def.year)); a.appendChild(top);
     var fig = el('div', 'lc-thumb'), ht = el('div', 'lc-ht'), ct = el('canvas'), dots = el('div', 'lc-dots'), ck = el('canvas', 'lc-k');
-    ht.appendChild(ct); ht.appendChild(dots); fig.appendChild(ht); fig.appendChild(ck); a.appendChild(fig);
+    if (def.dot) dots.style.backgroundSize = def.dot + 'px ' + def.dot + 'px'; ht.appendChild(ct); ht.appendChild(dots); fig.appendChild(ht); fig.appendChild(ck); a.appendChild(fig);
     a.appendChild(el('h2', null, def.title)); a.appendChild(el('p', null, def.blurb));
     a.style.setProperty('--i', Math.min(i, 9)); grid.appendChild(a);
     var st = def.init(); st.t = 0; var n = Math.round((def.thumbT == null ? 2 : def.thumbT) / 0.04);
@@ -226,7 +227,7 @@ function frame(now) {
     c.cx += (g.cx - c.cx) * k; c.cy += (g.cy - c.cy) * k; c.z *= Math.pow(g.z / c.z, k);
     if (Math.abs(g.cx - c.cx) * c.z < 0.5 && Math.abs(g.cy - c.cy) * c.z < 0.5 && Math.abs(g.z / c.z - 1) < 0.004) { V.cam = { cx: g.cx, cy: g.cy, z: g.z }; V.tgt = null; }
   }
-  dotStyle(V.dots, V.cam, V.fitZ, V.W, V.H, 7);
+  dotStyle(V.dots, V.cam, V.fitZ, V.W, V.H, V.def.dot || 7);
   V.hits = render(V.def, V.st, xT, xK, V.W, V.H, V.cam, 1, dprK, { labels: V.labels, sel: V.sel });
   V.uiT += rdt; if (V.uiT > 0.15) { V.uiT = 0; syncUi(); }
   V.raf = requestAnimationFrame(frame);
