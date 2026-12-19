@@ -13,11 +13,15 @@ G.make({
     var i, m = mv(s), xb = m.xb, ck = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? m.lift : s.ph === 'click' ? 0 : s.spent ? 0 : 1, n = rl > 0.6 ? 5 : s.mag;
     /* ---- whole rifle ---- */
     /* profile set out against a photo: deeper through the action, butt dropped below the line of the barrel */
-    G.out(d, [[150, 3, 2], [725, -2, 2], [735, 16], [935, 16, 6], [975, 26, 14], [1244, 60, 4], [1250, 120, 20], [1240, 180, 4], [1220, 182, 4], [1000, 104, 30], [950, 92, 10], [930, 70, 6], [770, 60, 4], [150, 36, 3]], { tone: 0.55, line: 1 });
-    d.rect(0, 5, 152, 11, { tone: 0.7, line: 0.9 }); d.rect(8, -4, 6, 9, { fill: 'ink', line: 0 }); d.rect(735, 2, 202, 17, { tone: 0.82, line: 1 }); d.rect(620, -8, 60, 8, { fill: 'ink', line: 0 });
-    d.rect(120, 2, 14, 30, { fill: 'ink', line: 0 }).rect(430, 0, 12, 34, { fill: 'ink', line: 0 });
-    G.out(d, [[858, 62, 2], [928, 68, 3], [930, 82, 6], [916, 96, 6], [872, 94, 6], [858, 80, 4]], { stroke: 'ink', line: 2.4 });
-    d.rect(790 + xb, 6, 130, 10, { tone: 0.3, line: 0.7 }); d.line(912 + xb, 11, 912 + xb, 23 - m.lift * 30, { line: 4 }); d.circ(912 + xb, 23 - m.lift * 30, 9, { tone: 0.9, line: 0.9 });
+    d.rect(0, 5, 404, 12, { tone: 0.7, line: 0.9 }); d.rect(14, -6, 8, 11, { fill: 'ink', line: 0 }); d.rect(21, 29, 112, 4, { fill: 'ink', line: 0 }); d.rect(92, 17, 40, 15, { tone: 0.4, line: 0.9 });
+    G.out(d, [[177, 9, 2], [400, 9, 1], [402, -2, 1], [573, -3, 1], [725, 1, 2], [735, 12], [935, 17, 6], [962, 31, 14], [988, 46, 16], [1009, 49, 10], [1032, 39.5, 8], [1100, 43, 40], [1247, 61.5, 3], [1252, 115, 60], [1239, 180, 3], [1231, 181, 3], [1034, 96, 8], [1011, 110, 9], [990, 88, 14], [965, 64, 10], [930, 61, 4], [750, 60, 6], [177, 38, 3]], { tone: 0.55, line: 1 });
+    d.rect(131, 4, 46, 36, { tone: 0.3, line: 0.9 }); d.rect(400, -3, 8, 47, { fill: 'ink', line: 0 }); d.poly([[573, -3], [575, -9], [640, -22], [652, -22], [660, -8], [661, -3]], { fill: 'ink', line: 0 });
+    /* the action as it shows from outside: receiver ring, open top, bridge, then the bolt with its straight handle and the safety on the shroud */
+    d.rect(735, 0, 200, 14, { tone: 0.82, line: 1 }); d.rect(733, -9, 27, 22, { tone: 0.82, line: 1 });
+    d.rect(761 + xb, 1, 136, 10, { tone: 0.3, line: 0.7 }); d.rect(897 + xb, -2, 36, 19, { tone: 0.5, line: 0.9 }); d.rect(909 + xb, -7, 13, 5, { fill: 'ink', line: 0 });
+    d.rect(844, -5, 47, 18, { tone: 0.82, line: 1 });
+    d.line(880 + xb, 6, 880 + xb, 10 - m.lift * 50, { line: 5 }); d.circ(880 + xb, 10 - m.lift * 50, 9, { tone: 0.9, line: 1 });
+    G.out(d, [[870, 61, 2], [930, 62, 3], [931, 82, 8], [918, 99, 8], [884, 99, 10], [870, 80, 6]], { stroke: 'ink', line: 2.4 }); d.line(903, 63, 907, 90, { line: 3 });
     G.shot(d, s, 730, 0, 10.5, C);
     d.poly([[735, 66], [OX - 78 * S, OY - 36 * S], [OX + 268 * S, OY - 36 * S], [940, 100]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.6 TIMES', OX - 76 * S, OY - 20 * S - 10, 12);
