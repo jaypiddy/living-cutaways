@@ -8,17 +8,20 @@ G.make({
   view: 'WHOLE GUN \u00b7 MUZZLE \u2190', cycleLabel: 'Pump', times: { open: 0.5, close: 0.55, reload: 2 }, words: { open: 'PUMP BACK \u00b7 SHELL OUT', close: 'PUMP FORWARD \u00b7 NEXT SHELL IN' },
   blurb: 'The best-selling shotgun ever made, more than eleven million of them. The wooden grip under the barrel is the handle of the mechanism. Pull it back and the spent shell flies out. Push it forward and a fresh one is lifted and chambered.',
   specs: [['Views', 'Whole gun, action enlarged 2.2\u00d7'], ['Length', 'About 1,230 mm'], ['Barrel', '711 mm (28 in)'], ['Weight', '3.2 to 3.6 kg'], ['Magazine', '4 shells in a tube, 12 gauge']],
-  bounds: { x: -60, y: -100, w: 1350, h: 710 }, port: function () { var p = A(60, 2); return [p[0], p[1], 150, -420, 6]; }, ejectAt: 0.75,
+  bounds: { x: -150, y: -100, w: 1440, h: 710 }, port: function () { var p = A(60, 2); return [p[0], p[1], 150, -420, 6]; }, ejectAt: 0.75,
   draw: function (d, s, rl) {
     var i, xb = s.b * TR, cu = up(s), n = rl > 0.5 ? 4 : s.mag, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : (s.spent && s.b <= 0.001) ? 0 : 1, fp = hm < 0.05 ? 2.2 : 0;
     /* ---- whole gun ---- */
-    G.out(d, [[902, 4], [950, 2, 12], [1226, 22, 4], [1232, 90, 30], [1226, 146, 3], [1204, 146, 3], [960, 66, 30], [902, 62]], { tone: 0.55, line: 1 });
-    d.rect(0, 0, 713, 21, { tone: 0.7, line: 1 }); d.circ(8, -3, 3, { fill: 'ink', line: 0 }); d.rr(330, 24, 384, 22, 6, { tone: 0.5, line: 0.9 }); d.rect(324, 22, 12, 26, { fill: 'ink', line: 0 });
-    d.rect(711, -3, 192, 66, { tone: 0.82, line: 1.1 }); d.rect(760, 8, 70, 22, { tone: 0.3, line: 0.6 });
-    d.rr(490 + xb, 16, 170, 38, 10, { tone: 0.55, line: 1 }); for (i = 0; i < 9; i++) d.line(510 + xb + i * 16, 22, 510 + xb + i * 16, 48, { line: 0.6 }); d.rect(660 + xb, 34, 60, 4, { fill: 'ink', line: 0 });
-    G.out(d, [[818, 63, 2], [886, 63, 3], [888, 74, 6], [876, 86, 6], [830, 86, 6], [818, 74, 4]], { stroke: 'ink', line: 2.4 });
-    G.shot(d, s, 700, 0, 10.5, C);
-    d.poly([[711, 70], [OX - 110 * S, OY - 38 * S], [OX + 232 * S, OY - 38 * S], [903, 70]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
+    /* profile set out against a gridded photo: pistol-grip stock with a recoil pad, long fore-end, magazine cap ahead of it */
+    G.out(d, [[902, 22], [925, 30, 10], [951, 41, 14], [962, 43.5, 8], [985, 38.5, 8], [998, 38, 6], [1212, 60, 2], [1232, 62, 3], [1232, 178, 4], [1225, 181, 3], [1208, 177, 2], [978, 104, 6], [964, 115, 7], [950, 102, 12], [937, 83, 14], [918, 66, 10], [891, 57]], { tone: 0.55, line: 1 });
+    d.poly([[1212, 60], [1232, 62], [1232, 178], [1225, 181], [1208, 177]], { fill: 'ink', line: 0 });
+    d.rect(0, 0, 706, 21, { tone: 0.7, line: 1 }); d.circ(8, -3, 3, { fill: 'ink', line: 0 }); d.rect(416, 33, 290, 22, { tone: 0.5, line: 0.9 }); d.rr(404, 31, 24, 26, 5, { fill: 'ink', line: 0 }); d.circ(400, 44, 3, { stroke: 'ink', line: 1.2 });
+    G.out(d, [[704, 1], [866, 2, 10], [886, 12, 14], [902, 22, 3], [891, 57, 3], [704, 57]], { tone: 0.82, line: 1.1 }); d.rr(724, 9, 63, 20, 9, { tone: 0.3, line: 0.6 }); d.rect(793, 57, 98, 4, { fill: 'ink', line: 0 });
+    d.push(xb, 0); G.out(d, [[433, 18, 6], [596, 21, 3], [653, 32, 3], [656, 66, 3], [433, 68, 8], [427, 43, 8]], { tone: 0.55, line: 1 }); for (i = 0; i < 9; i++) d.line(452 + i * 16, 50, 452 + i * 16, 64, { line: 0.6 }); d.rect(656, 40, 60, 4, { fill: 'ink', line: 0 }); d.pop();
+    G.out(d, [[838, 61, 2], [887, 61, 3], [888, 74, 8], [874, 88, 10], [852, 88, 12], [838, 72, 8]], { stroke: 'ink', line: 2.4 });
+    d.shape(function (c) { c.moveTo(871, 61); c.quadraticCurveTo(878, 72, 873, 83); }, { stroke: 'ink', line: 3, cap: 'round' });
+    G.shot(d, s, 694, 0, 10.5, C);
+    d.poly([[704, 64], [OX - 110 * S, OY - 38 * S], [OX + 232 * S, OY - 38 * S], [902, 64]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.2 TIMES', OX - 108 * S, OY - 22 * S - 12, 12);
     G.block(d, OX, OY, S, function () {
       /* barrel and chamber above, magazine tube below */

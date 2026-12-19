@@ -22,6 +22,10 @@ G.shot = function (d, s, x0, x1, y, o, sc, flash) {
   if (s.f < 1) { var x = L.lerp(x0, x1, s.f); d.rect(x, y - h, x0 - x, 2 * h, { fill: 'red', line: 0, alpha: 0.55 }); if (!o.shell) d.shape(function (c) { c.moveTo(x, -h + y); c.quadraticCurveTo(x - bl * 0.85, -h + y, x - bl, y); c.quadraticCurveTo(x - bl * 0.85, h + y, x, h + y); c.closePath(); }, { fill: 'ink', line: 0 }); }
   else if (flash !== false) { var g = (s.f - 1) / 1.4, m = x1 - (s.f - 1) * 70 * sc, q = sc * 1.2; if (!o.shell) d.shape(function (c) { c.moveTo(m, -h + y); c.quadraticCurveTo(m - bl * 0.85, -h + y, m - bl, y); c.quadraticCurveTo(m - bl * 0.85, h + y, m, h + y); c.closePath(); }, { fill: 'ink', line: 0 });
     d.poly([[x1, y - 4 * q], [x1 - (8 + g * 14) * q, y - (9 + g * 8) * q], [x1 - (5 + g * 10) * q, y - 2 * q], [x1 - (12 + g * 20) * q, y], [x1 - (5 + g * 10) * q, y + 2 * q], [x1 - (8 + g * 14) * q, y + (9 + g * 8) * q], [x1, y + 4 * q]], { fill: 'red', line: 0, alpha: L.clamp(1 - g, 0, 1) * 0.8 }); }
+  /* a shell throws a charge of buckshot: nine pellets packed three by three in the bore, opening into a cone once they leave it, with the wad trailing */
+  if (o.shell && (s.f < 1 || flash !== false)) { var t = Math.max(0, s.f - 1), xf = s.f < 1 ? L.lerp(x0, x1, s.f) : x1 - t * 110 * sc, pr = h / 3.3, J = [0.2, -0.5, 0.7, -0.3, 0.9, -0.8, 0.4, -0.1, 0.6], i, al = L.clamp(1.25 - t / 1.4, 0, 1);
+    for (i = 0; i < 9; i++) { var row = i % 3 - 1, cl = Math.floor(i / 3); d.circ(xf + pr + cl * pr * 2.05 + t * (cl * 9 + J[i] * 6) * sc, y + row * pr * 2.1 + t * (row * 18 + J[8 - i] * 9) * sc, pr, { fill: 'ink', line: 0, alpha: al }); }
+    d.rect(xf + pr * 6.6 + t * 34 * sc, y - h * 0.9, pr * 2.2, h * 1.8, { tone: 0.3, line: 0.3 * sc, alpha: al }); }
 };
 function go(s, ph) { s.ph = ph; s.pt = 0; s.k = 0; }
 function fire(s) { s.f = 0; s.spent = true; s.ej = false; s.shots++; go(s, 'fire'); }
