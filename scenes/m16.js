@@ -11,14 +11,19 @@ G.make({
   draw: function (d, s, rl) {
     var i, xb = s.b * TR, rot = L.clamp(s.b / 0.12, 0, 1), n = rl > 0.5 ? 20 : s.mag, gas = s.f >= 0.7 && s.f < 1.6, mo = Math.sin(Math.min(1, rl) * Math.PI) * 70, hm = s.ph === 'fire' ? Math.max(0, 1 - s.k / 0.15) : s.ph === 'open' ? Math.min(1, s.b * 3) : 1;
     /* ---- whole rifle ---- */
-    G.out(d, [[752, -8], [980, -6, 4], [986, 40, 10], [978, 66, 3], [958, 66, 3], [800, 30, 10], [752, 30]], { tone: 0.5, line: 1 });
-    G.out(d, [[228, -8, 6], [536, -12, 4], [540, 26, 6], [228, 22, 8]], { tone: 0.5, line: 1 });
-    d.rect(0, 2, 36, 10, { tone: 0.8, line: 0.8 }); d.rect(34, 3, 200, 8, { tone: 0.7, line: 0.8 }); d.poly([[204, 3], [226, 3], [222, -34], [210, -34]], { fill: 'ink', line: 0 }); d.rect(214, -3, 324, 3, { fill: gas ? 'red' : 'ink', line: 0 });
-    G.out(d, [[540, -12], [752, -12], [752, 30, 2], [700, 34, 2], [640, 40, 2], [598, 40, 2], [540, 28, 2]], { tone: 0.82, line: 1.1 }); G.out(d, [[560, -12], [574, -40, 4], [712, -40, 4], [740, -12]], { stroke: 'ink', line: 3.4 });
-    G.out(d, [[700, 34, 2], [732, 32, 2], [756, 100, 5], [730, 106, 5]], { tone: 0.5, line: 1 }); G.out(d, [[648, 40, 2], [698, 36, 3], [698, 52, 6], [656, 56, 6]], { stroke: 'ink', line: 2.2 });
-    d.push(mo * 0.05, mo); G.out(d, [[598, 40], [640, 40], [646, 118, 2], [604, 120, 2]], { tone: 0.72, line: 1 }); d.pop();
+    /* profile set out against a photo: bore line y 7, receiver 526 to 722, butt at 986 */
+    G.out(d, [[722, -8], [986, 2, 4], [986, 122, 6], [950, 126, 4], [726, 34, 3]], { tone: 0.5, line: 1 });
+    d.rect(34, 0, 180, 14, { tone: 0.7, line: 0.8 }); d.rect(0, -3, 36, 20, { tone: 0.5, line: 0.8 }); for (i = 0; i < 3; i++) d.rect(6 + i * 9, 1, 5, 12, { fill: 'ink', line: 0 });
+    d.shape(function (c) { G.rp(c, [[160, 14], [171, -56, 2], [186, -58, 2], [210, 14]]); G.rp(c, [[176, 0], [181, -38, 2], [198, 0]]); }, { tone: 0.3, line: 0.9, rule: 'evenodd' }); d.rect(168, 14, 18, 9, { fill: 'ink', line: 0 });
+    G.out(d, [[213, -14, 5], [504, -20, 4], [504, 42, 6], [213, 30, 6]], { tone: 0.5, line: 1 }); for (i = 0; i < 7; i++) d.line(250 + i * 38, -14 - i * 0.8, 250 + i * 38, 31 + i * 1.5, { line: 0.5 });
+    d.rect(200, -9, 328, 3, { fill: gas ? 'red' : 'ink', line: 0 }); d.rr(504, -17, 22, 56, 4, { tone: 0.3, line: 0.9 });
+    G.out(d, [[526, -14], [722, -14], [722, 34, 3], [706, 68, 4], [666, 68], [664, 72], [604, 72], [604, 68, 2], [536, 68, 3], [536, 40, 2], [526, 36, 2]], { tone: 0.82, line: 1.1 }); d.line(536, 36, 722, 30, { line: 0.6 }); d.circ(548, 46, 2.6, { fill: 'ink', line: 0 }); d.circ(704, 42, 2.6, { fill: 'ink', line: 0 });
+    G.out(d, [[530, -14], [541, -44, 6], [676, -48, 4], [694, -40, 3], [700, -14]], { stroke: 'ink', line: 3.4 }); d.rect(672, -57, 22, 12, { fill: 'ink', line: 0 });
+    G.out(d, [[666, 68, 2], [706, 66, 2], [750, 152, 5], [702, 160, 5]], { tone: 0.5, line: 1 });
+    d.poly([[604, 72], [606, 88], [660, 90], [668, 70]], { stroke: 'ink', line: 2.2, open: true }); d.poly([[641, 70], [638, 85]], { stroke: 'ink', line: 2.6, open: true });
+    d.push(mo * 0.05, mo); G.out(d, [[540, 60], [600, 60], [602, 140, 2], [544, 142, 2]], { tone: 0.72, line: 1 }); d.line(556, 70, 558, 138, { line: 0.5 }); d.line(584, 70, 586, 138, { line: 0.5 }); d.pop();
     G.shot(d, s, 540, 0, 7, C);
-    d.poly([[540, 44], [OX - 46 * S, OY - 44 * S], [OX + 400 * S, OY - 44 * S], [980, 74]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
+    d.poly([[526, 76], [OX - 46 * S, OY - 44 * S], [OX + 400 * S, OY - 44 * S], [986, 130]], { stroke: 'ink', line: 0.6, dash: [4, 4] });
     d.text('THE ACTION \u00b7 ENLARGED 2.1 TIMES', OX - 44 * S, OY - 28 * S - 12, 10);
     G.block(d, OX, OY, S, function () {
       d.rect(-44, 10, 64, 20, { tone: 0.7, line: 0.4 }); d.shape(function (c) { c.moveTo(-44, 17); c.lineTo(-26, 17); c.lineTo(-18, 15.2); c.lineTo(20, 15.2); c.lineTo(20, 24.8); c.lineTo(-18, 24.8); c.lineTo(-26, 23); c.lineTo(-44, 23); c.closePath(); }, { tone: 0.04, fill: 'paper', line: 0 });
